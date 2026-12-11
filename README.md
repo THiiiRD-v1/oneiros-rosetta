@@ -1,18 +1,18 @@
-# Project Rosetta
+# Oneiros Rosetta
 
 ### Linear Cross-Architecture Activation Steering: Receiver Sensitivity, Bandwidth Limits, and Coded Latent Channels
 
-[![Preprint PDF](https://img.shields.io/badge/Preprint-PDF%20(v1.0)-b31b1b.svg)](paper/paper.pdf)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25105747-007ec6.svg)](https://doi.org/10.5281/zenodo.25105747)
+[![Preprint PDF](https://img.shields.io/badge/Preprint-PDF%20(v1.0.1)-b31b1b.svg)](paper/paper.pdf)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25105746-007ec6.svg)](https://doi.org/10.5281/zenodo.25105746)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Checkpoints](https://img.shields.io/badge/Checkpoints-7%20(1B--8B)-2563eb.svg)](#1-scope--experimental-protocol)
 [![Paradigms](https://img.shields.io/badge/Paradigms-5%20Architectures%20%C2%B7%203%20Widths-059669.svg)](#1-scope--experimental-protocol)
 [![Runtime](https://img.shields.io/badge/Runtime-Oneiros%20Loom%20v5.6.7-7c3aed.svg)](https://github.com/THiiiRD-v1/oneiros-loom)
-[![Paper 1](https://img.shields.io/badge/Companion-Paper%20%231%20Atlas-0ea5e9.svg)](https://doi.org/10.5281/zenodo.24988415)
+[![Paper 1](https://img.shields.io/badge/Companion-Oneiros%20Atlas%20(Paper%201)-0ea5e9.svg)](https://doi.org/10.5281/zenodo.24988414)
 
 > **Joseph B. Tufano** (`THiiiRD-v1`) · Independent Research — Oneiros Loom Mechanistic Interpretability Study · December 2026
 
-*Companion study to **Paper #1** ([Oneiros Steering Atlas](https://doi.org/10.5281/zenodo.24988415)), built on frozen [`oneiros-loom`](https://github.com/THiiiRD-v1/oneiros-loom) v5.6.7. Complete 196 MB archive (including all raw `.pt` activation tensors & fitted linear maps): [**Release `v1.0.0`**](https://github.com/THiiiRD-v1/oneiros-rosetta/releases/tag/v1.0.0) · [**Zenodo `10.5281/zenodo.25105747`**](https://doi.org/10.5281/zenodo.25105747).*
+*Companion study to **Paper 1** ([Oneiros Atlas](https://doi.org/10.5281/zenodo.24988414)), built on frozen [`oneiros-loom`](https://github.com/THiiiRD-v1/oneiros-loom) v5.6.7. Complete 196 MB archive (including all raw `.pt` activation tensors & fitted linear maps): [**Release `v1.0.0`**](https://github.com/THiiiRD-v1/oneiros-rosetta/releases/tag/v1.0.0) · [**Zenodo `10.5281/zenodo.25105746`**](https://doi.org/10.5281/zenodo.25105746).*
 
 ---
 
@@ -185,26 +185,27 @@ If you use this preprint, codebase, or archived transcripts/tensors in your rese
 ```bibtex
 @misc{tufano2026rosetta,
   author       = {Tufano, Joseph B.},
-  title        = {Project Rosetta: Linear Cross-Architecture Activation Steering, Receiver Sensitivity, Bandwidth Limits, and Coded Latent Channels},
+  title        = {Oneiros Rosetta: Linear Cross-Architecture Activation Steering: Receiver Sensitivity, Bandwidth Limits, and Coded Latent Channels},
   year         = {2026},
   month        = dec,
   publisher    = {Zenodo},
-  version      = {v1.0.0},
-  doi          = {10.5281/zenodo.25105747},
-  url          = {[https://doi.org/10.5281/zenodo.25105747](https://doi.org/10.5281/zenodo.25105747)}
+  version      = {v1.0.1},
+  doi          = {10.5281/zenodo.25105746},
+  url          = {https://doi.org/10.5281/zenodo.25105746}
 }
 ```
 
 **Companion Paper #1 (Single-Model Steering Atlas, 31 Checkpoints):**
 ```bibtex
-@misc{tufano2026steering,
+@misc{tufano2026atlas,
   author       = {Tufano, Joseph B.},
-  title        = {Centered Semantic-Radius Invariance and Architectural Failure Modes Under Activation Steering: A Cross-Paradigm Mechanistic Study Across 31 Language Models},
+  title        = {Oneiros Atlas: Semantic-Radius Invariance and Steering Failure Modes: A Cross-Paradigm Mechanistic Study Across 31 Language Models},
   year         = {2026},
   month        = dec,
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.24988415},
-  url          = {[https://doi.org/10.5281/zenodo.24988415](https://doi.org/10.5281/zenodo.24988415)}
+  version      = {v1.0.1},
+  doi          = {10.5281/zenodo.24988414},
+  url          = {https://doi.org/10.5281/zenodo.24988414}
 }
 ```
 

@@ -1,12 +1,15 @@
 cff-version: 1.2.0
-message: "If you use this study, code, or archived transcripts, please cite it as below."
+message: "If you use this study, code, or archived data, please cite it as below."
 title: "Project Rosetta: Linear Cross-Architecture Activation Steering, Receiver Sensitivity, Bandwidth Limits, and Coded Latent Channels"
 type: software
+version: "v1.0.0"
+doi: "10.5281/zenodo.25105747"
 authors:
   - family-names: "Tufano"
     given-names: "Joseph B."
 date-released: "2026-12-11"
-repository-code: "[https://github.com/THiiiRD-v1/oneiros-rosetta](https://github.com/THiiiRD-v1/oneiros-rosetta)"
+repository-code: "https://github.com/THiiiRD-v1/oneiros-rosetta"
+url: "https://doi.org/10.5281/zenodo.25105747"
 license: MIT
 references:
   - type: article

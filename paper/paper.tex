@@ -1,0 +1,620 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{adjustbox}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage[skins]{tcolorbox}
+
+\graphicspath{{../figures/}{./figures/}{./}}
+
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  justification=justified,
+  singlelinecheck=false,
+  skip=6pt
+}
+\captionsetup[table]{position=top, skip=6pt}
+\captionsetup[figure]{position=bottom, skip=8pt}
+
+\renewcommand{\arraystretch}{1.15}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+
+\definecolor{intuitionbg}{HTML}{F4F7FA}
+\definecolor{intuitionrule}{HTML}{3B82F6}
+\newtcolorbox{intuition}{
+  enhanced,
+  breakable=false,
+  colback=intuitionbg,
+  colframe=intuitionbg,
+  borderline west={2.5pt}{0pt}{intuitionrule},
+  boxrule=0pt,
+  arc=0pt,
+  left=10pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+  before skip=6pt,
+  after skip=10pt,
+  fontupper=\small,
+  before upper={\noindent\textbf{Plain-English Intuition: }}
+}
+
+\newcommand{\Rsem}{R_{\text{sem}}}
+\newcommand{\Wph}{W_{\text{PH}}}
+\newcommand{\Wgen}{W_{\text{GEN}}}
+\newcommand{\Wjoint}{W_{\text{JOINT}}}
+\newcommand{\Wshuf}{W_{\text{SHUF}}}
+\newcommand{\relusq}{\text{ReLU}^2}
+\newcommand{\tabnote}[1]{%
+  \par\vspace{4pt}%
+  \begin{minipage}{\textwidth}\footnotesize\textit{#1}\end{minipage}%
+}
+
+\title{%
+  {\Large\textbf{Project Rosetta: Linear Cross-Architecture Activation Steering}}\\[0.35em]
+  {\large Receiver Sensitivity, Bandwidth Limits, and Coded Latent Channels}%
+}
+
+\author{
+  \textbf{Joseph B. Tufano} \\[0.25em]
+  Independent Research --- Oneiros Loom Mechanistic Interpretability Study \\
+  \small\url{https://github.com/THiiiRD-v1/oneiros-rosetta}
+}
+
+\date{Preprint (v1.0) --- December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Prior work on representational convergence shows that independently trained neural networks often exhibit passively alignable hidden states under linear probes or similarity metrics \citep{huh2024platonic}. Less is known about whether linear cross-model maps remain causally functional when used for inference-time activation steering across fundamentally different sequence-mixing architectures, tokenizers, and hidden dimensions---or where such transfer breaks down. Using the \textsc{Oneiros Loom} v5.6.7 harness with generation-only activation hooks (Mode~C, $0.000000$ prefill drift) and deterministic decoding, we investigate linear cross-architecture steering transfer across seven open-weight language models (1B--8B active/total parameters) spanning five architectural families and three residual widths (2048, 2560, and 4096): Pure Mamba-1 (Falcon-Mamba-7B-Instruct), Gated DeltaNet hybrid (Crow-4B), Dense GQA Transformer (Hermes-3-Llama-3.1-8B), 64-Expert Sparse MoE (OLMoE-1B-7B), Post-Norm + QK-Norm Zero-Sink Transformer (OLMo-2-7B-Instruct), Gated-Convolution MoE (LFM2-8B-A1B), and $\relusq$ dense (AFM-4.5B).
+
+We report six empirical findings and explicit failure boundaries:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=4pt]
+  \item \textbf{Post-Hoc to Generation-Time Domain Gap and $4\times 4$ Causal Transfer:} Linear maps fit solely on static post-hoc reading activations (1,500 anchors) align poorly with unseen generation-time steering states (mean cosine $0.438\text{--}0.600$) and achieve $36.3\%$ mean alien Top-1 accuracy across 12 directed cross-architecture pairs. Incorporating 299 native generation-time anchors via cross-validated weighted dual ridge regression lifts unseen alignment to $0.773\text{--}0.831$ and mean live Top-1 accuracy to $58.8\%$ ($+22.5$ points), with all 12 of 12 directed cross-architecture pairs reaching statistical significance (Top-1 $25\%\text{--}95\%$, $p \le 2.57\times 10^{-3}$; Top-3 $55\%\text{--}95\%$, $p \le 3.86\times 10^{-5}$) while all 12 controls (null, norm-matched random orthogonal, and shuffled-anchor translators) remain at chance ($0/20$ literal stem hits). Notably, transferring from 2560-D Gated DeltaNet to 4096-D Pure Mamba-1 matches Mamba's same-brain steering ceiling ($95\%$ Top-1, $13/20$ literal stem hits, $2.40\times$ perplexity, $p = 3.63\times 10^{-24}$).
+  \item \textbf{Receiver Asymmetry Split into Zero-Sink Geometry and Recurrent Denoising:} Across the $4\times 4$ matrix, zero-sink recurrent receivers (Pure Mamba-1: $85.0\%$ mean alien Top-1, $2.4\text{--}3.8\times$ PPL; Gated DeltaNet: $75.0\%$, $2.7\text{--}3.1\times$ PPL) substantially outperform high-sink attention receivers (Hermes-3: $46.7\%$, $5.0\text{--}9.7\times$ PPL; OLMoE: $28.3\%$, $4.3\text{--}5.6\times$ PPL) despite comparable linear alignment cosines. Three causal follow-up tests decouple the mechanism: (1) adding pure softmax-attention OLMo-2-7B (Token-0 sink ratio $0.28\times$ via Post-Norm + QK-Norm, zero recurrence) raises mean alien reception to $66.7\%$ Top-1 and $90.0\%$ Top-3---matching Mamba and Crow on Top-3---while incurring a high perplexity tax ($8.8\text{--}11.3\times$) consistent with its known off-manifold noise amplification; (2) PCA subspace denoising on Hermes-3 fails to rescue performance ($30\%\text{--}45\%$ Top-1); and (3) sweeping OLMoE's diagonal $\alpha$ ($0.95$ to $1.50$) restores same-brain control ($70\%$ Top-1 / $90\%$ Top-3, $10/20$ literal hits) while revealing steep router hysteresis between $\alpha = 1.20$ and $1.35$.
+  \item \textbf{Low-Rank Bottleneck, Sample Efficiency, and 3-Species Relay:} Exact SVD truncation of the $4096\leftrightarrow 2560$ linear map shows statistically significant live transfer emerging at rank $k = 16\text{--}32$ ($0.4\%\text{--}0.8\%$ of 4096 dimensions) and saturating near $k = 128$ ($3.1\%$ width; $75\%$ Top-1 / $90\%$ Top-3 at $2.47\times$ PPL). Using pure generation-time anchors alone, $N = 25$ shared concepts suffice to open a statistically significant live channel ($25\%$ Top-1 / $50\%$ Top-3, $p = 2.57\times 10^{-3}$), with a sharp transition between $N = 50$ and $N = 100$ ($65\%$ / $75\%$). Chaining two translations through an intermediate alien model with all intermediate text discarded preserves signal across three architectures and three widths: Hermes (4096) $\to$ Crow (2560) $\to$ Mamba (4096) achieves $55\%$ Top-1 / $85\%$ Top-3 ($p = 7.10\times 10^{-12}$), and OLMoE (2048) $\to$ Crow (2560) $\to$ Mamba (4096) achieves $45\%$ Top-1 / $60\%$ Top-3 ($p = 1.98\times 10^{-7}$), versus $10\%$ / $15\%$ (NS) for a shuffled Hop-2 control.
+  \item \textbf{Zero-Leakage Generalization and Compositional Limits:} After programmatically stripping all overlapping concept stems from the training anchors ($1{,}477/1{,}500$ post-hoc and $285/299$ generation-time anchors retained, $0$ leaks), Crow $\to$ Mamba transfers cleanly across $5\times 5$ fine-grained sibling clusters ($68.0\%$ global Top-1, $72.0\%$ within-5-sibling accuracy, $p = 2.91\times 10^{-8}$), 20 abstract concepts ($45.0\%$ Top-1 / $80.0\%$ Top-3, $7/20$ verbatim terms including \emph{entropy}, \emph{inflation}, \emph{gravity}, \emph{photosynthesis}, \emph{empathy}, \emph{justice}, and \emph{paradox}), and out-of-domain news and riddle formats (both $65.0\%$ Top-1 / $85.0\%$ Top-3). Conversely, adding two concepts linearly ($0.5\,v_A + 0.5\,v_B$) reveals a clear compositional limit: greedy decoding exhibits winner-take-all basin capture ($12/15$ pairs place at least one target at Rank~1, but only $4/15$ place both in Top-3 and $0/15$ recover both literal stems).
+  \item \textbf{The Native Symbolic Cliff and Coded Latent Channels:} Uncoded single-vector transfer fails completely on multi-fact dispatches ($0/13$ keywords, $0/11$ exact numbers), raw digits 0--9 ($1/10$, NS), and raw binary symbols 0/1 ($10/20$, $50.0\%$, NS), establishing that the shared linear manifold is natively semantic rather than exact-symbolic. Treating the cross-architecture link as a noisy Shannon channel \citep{shannon1948mathematical} resolves this boundary: modulating maximally orthogonal semantic carriers ($0 = \text{submarine}$, $1 = \text{cactus}$) transmits the exact string \texttt{"42@84!"} across 84 consecutive live bits from Crow (2560-D) to Mamba (4096-D) at $0.00\%$ bit error rate ($84/84$ exact under both a frozen BGE embedder and a zero-embedder lexical decoder). Packing 4 bits per thought with block-interleaved Hamming(7,4) coding \citep{hamming1950error} over 49 live thoughts demonstrates active error correction on \texttt{"MEET 42 @ 1984"}, repairing 12 codewords and reducing data BER from $4.46\%$ to $2.68\%$ ($85.7\%$ exact characters vs.\ $50.89\%$ BER and $0.0\%$ characters for shuffled controls), while parallel multi-bit superposition yields $0.66$ effective Shannon bits per vector at $m = 4$ ($73.4\%$ per-bit accuracy, $p = 1.13\times 10^{-4}$).
+  \item \textbf{Cross-Species Collapse Forensics:} Sweeping steering intensity across six collapse rungs separates surface perplexity from internal representation survival. On LFM2-8B (Conv-MoE), surface perplexity climbs to $86.0\times\text{--}216.4\times$ while redacted text remains $100\%$ decodable and Pure Mamba-1 recovers LFM2's $86\times$-collapsed state with zero Top-1 degradation ($58.3\%$ Top-1, $5/12$ literal hits, $p = 1.52\times 10^{-5}$) and still achieves $33.3\%$ Top-1 / $75.0\%$ Top-3 ($p = 0.0138$) at $102.7\times$ collapse---exceeding LFM2's own self-resurrection ($16.7\%$, NS). On AFM-4.5B ($\relusq$), the opposite pattern occurs: lucid transfer into Mamba starts higher ($83.3\%$ Top-1, $p = 9.11\times 10^{-10}$), yet deep collapse occurs at deceptively low perplexity ($2.1\times\text{--}5.0\times$) and erases concept identity ($16.7\%$ Top-1, $0/12$ literal hits, NS, with 7 of 12 unrelated concepts collapsing onto a single attractor).
+\end{enumerate}
+\end{abstract}
+
+\clearpage
+
+\section{Introduction}
+
+\begin{intuition}
+Think of two people who speak different languages, grew up reading different books, and even have differently wired brains---say, one uses a standard Transformer with attention heads and the other uses a purely recurrent State Space Model with no attention layers at all. Previous research showed that if you take quiet ``brain scans'' of both models reading the same sentences, their internal maps line up surprisingly well. This study asks a more practical, causal question: if you take a live thought-pattern straight out of Model~A while it is writing about an unseen concept, run it through a simple linear dictionary, and inject that vector into Model~B while Model~B is looking at a completely blank prompt---with zero words passed between them---does Model~B actually start writing about Model~A's concept? And just as importantly: which architectures are good listeners, how wide is the shared ``wire'' between them, where does direct transfer fail, and can standard information-theoretic coding overcome those failures?
+\end{intuition}
+
+Mechanistic interpretability has produced two rich but largely separate bodies of evidence. First, representational alignment studies---ranging from linear stitching and canonical correlation analysis to the Platonic Representation Hypothesis \citep{huh2024platonic}---have demonstrated that distinct neural models often converge toward linearly related feature geometries when evaluated passively on shared inputs. Second, inference-time activation steering \citep{turner2023actadd,zou2023repe} has shown that adding directional vectors to a model's residual stream can shift topic, style, or behavior within a single checkpoint.
+
+Bringing these two lines of work together raises concrete empirical questions that passive similarity metrics alone cannot answer:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Causal validity across paradigms and widths:} Does a linear translation map fitted on a modest set of shared concepts remain causally effective during autoregressive generation when source and target models share neither weights, tokenizers, residual dimensionality (e.g., 2048 vs.\ 2560 vs.\ 4096), nor sequence-mixing mathematics (softmax attention vs.\ state space recurrence \citep{gu2023mamba} vs.\ gated linear attention vs.\ sparse mixture-of-experts routing \citep{muennighoff2024olmoe})?
+  \item \textbf{Architectural determinants of receptivity:} In companion work characterizing single-model steering across 31 checkpoints \citep{tufano2026steering}, we observed pronounced architectural differences in Token-0 attention sinks \citep{xiao2024attentionsinks} and off-manifold noise sensitivity. Do those same architectural properties determine which models can cleanly absorb translated vectors from an alien architecture?
+  \item \textbf{Capacity, generalization, and failure boundaries:} How many dimensions and how many aligned anchor concepts are actually required for live causal transfer? Does transfer survive fine-grained sibling discrimination, abstract concepts, out-of-domain prompt genres, multi-hop chains, and multi-concept composition---or does it break down on exact symbolic payloads such as arbitrary numbers and strings?
+  \item \textbf{Forensic utility under steering collapse:} When a heavily steered model produces incoherent text, is its internal concept representation erased, or merely scrambled at the surface decoder---and can a second, healthy architecture linearly read out the collapsed hidden state?
+\end{enumerate}
+
+The goal of this paper is deliberately conservative: not to claim unconstrained latent communication between arbitrary models, but to measure what simple linear cross-architecture steering actually does, identify the architectural mechanisms governing receiver performance, map where native transfer fails, and document how elementary error-correcting channel coding behaves at the boundary.
+
+\FloatBarrier
+\section{Experimental Protocol and Zero-Leakage Alignment}
+
+\begin{intuition}
+To make sure a receiver model is genuinely reacting to an alien brain vector---and not accidentally guessing from prompt hints, memorized training examples, or cherry-picked phrasing---we lock down four strict rules: (1) the receiver sees an identical blank neutral prompt on every trial, (2) steering touches only generated tokens so prompt reading is never distorted, (3) every test concept is stripped from the alignment dictionary before fitting the translator, and (4) every experiment is paired against three negative controls including a translator trained on scrambled concept pairs.
+\end{intuition}
+
+\subsection{Models, Sensor Depths, and Harness Invariants}
+
+All experiments run on the \textsc{Oneiros Loom} v5.6.7 native PyTorch harness in \texttt{bfloat16} on a single NVIDIA A100-40GB GPU. Following our companion single-model atlas \citep{tufano2026steering}, every model is hooked at approximately two-thirds depth (with global-attention snapping on hybrid layers where applicable) using strictly generation-only hooks (Mode~C, Step-0 guarded), leaving prompt prefill identically unchanged ($0.000000$ prefill drift). Generation uses deterministic greedy decoding (temperature $0.0$, repetition penalty $1.0$) so every comparison reflects deterministic causal shifts rather than sampling variance.
+
+\begin{table}[htbp]
+\centering
+\caption{Evaluated open-weight models, hook depths, residual dimensions, centered semantic radii ($\Rsem$), baseline perplexities, and Token-0 sink ratios.}
+\label{tab:models}
+\setlength{\tabcolsep}{4.5pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llllrrrr}
+\toprule
+\textbf{Tag} & \textbf{Model Checkpoint} & \textbf{Architectural Paradigm} & \textbf{Hook} & \textbf{Dim} & \textbf{$\Rsem$} & \textbf{PPL} & \textbf{Sink$^*$} \\
+\midrule
+\texttt{mamba}  & \texttt{tiiuae/falcon-mamba-7b-instruct} & Pure Mamba-1 SSM (0\% Attn) & L42/64 & 4096 & 16.44 & 1.81 & $0.70\times$ \\
+\texttt{crow}   & \texttt{Crownelius/Crow-4B-...Qwen3.5} & Gated DeltaNet Hybrid & L20/32 & 2560 & 8.98 & 1.78 & $0.87\times$ \\
+\texttt{hermes} & \texttt{NousResearch/Hermes-3-Llama-3.1-8B} & Dense Transformer (GQA) & L21/32 & 4096 & 8.59 & 1.84 & $27.6\times$ \\
+\texttt{olmoe}  & \texttt{allenai/OLMoE-1B-7B-0125-Instruct} & 64-Expert Sparse MoE (1B act.) & L10/16 & 2048 & 0.62 & 2.01 & $43.0\times$ \\
+\texttt{olmo2}  & \texttt{allenai/OLMo-2-1124-7B-Instruct} & Softmax Attn (Post+QK-Norm) & L21/32 & 4096 & 14.14 & 1.93 & $0.28\times$ \\
+\texttt{lfm2}   & \texttt{LiquidAI/LFM2-8B-A1B} & Gated-Conv MoE (1B act.) & L16/24 & 2048 & 2.35 & 1.73 & $4.86\times$ \\
+\texttt{afm}    & \texttt{arcee-ai/AFM-4.5B} & $\relusq$ Dense Transformer & L24/36 & 2560 & --- & 2.52 & $68.9\times$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\tabnote{$^*$Token-0/content norm ratios are measured under identical calibration in the companion steering atlas \citep{tufano2026steering}; values $\le 1.0\times$ denote zero-sink residual geometry.}
+\end{table}
+
+\subsection{Centered Semantic-Radius Scaling and Neutral Runway}
+
+Because raw residual norms span more than an order of magnitude across models ($\Rsem = 0.62$ on OLMoE vs.\ $16.44$ on Falcon-Mamba), every activation vector extracted from any model is centered by subtracting that model's calibrated baseline mean vector (``baseline hum'') and unit-normalized before translation. At injection time into receiver $B$, the unit-normalized translated vector is rescaled to receiver $B$'s own centered semantic radius $\Rsem(B)$ and applied with multiplier $\alpha$.
+
+Early pilot experiments revealed a severe Step-0 lexical lock when receivers began from an open blank prompt (models repeatedly opening with a default high-prior noun before Mode~C could steer token~1). To eliminate Step-0 attractor bias without leaking any semantic hint, all live receiver trials use a fixed neutral assistant prefix (\texttt{"This entry describes the following subject:"}) followed by unconstrained generation of up to 48 tokens. Under zero steering (null control), each receiver deterministically defaults to a fixed unrelated encyclopedia entry (\emph{bicycle} for Mamba and Hermes, \emph{Eiffel Tower} for Crow, \emph{internal combustion engine} for OLMoE, and \emph{light bulb} for OLMo-2).
+
+\subsection{Post-Hoc vs.\ Generation-Time Anchors and Weighted Dual Ridge Translation}
+
+To fit a linear map $W$ from source space ($\mathbb{R}^{D_{\text{src}}}$) to target space ($\mathbb{R}^{D_{\text{dst}}}$) without overfitting when $D$ exceeds anchor count $N$, we solve weighted dual ridge regression on unit-normalized centered anchor matrices $X \in \mathbb{R}^{N \times D_{\text{src}}}$ and $Y \in \mathbb{R}^{N \times D_{\text{dst}}}$:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{$\Wph$ (Post-Hoc Only):} Fit on 1,500 diverse factual sentences extracted during a single prefill pass (reading activations), with held-out ridge parameter $\lambda \in \{0.05, 0.25, 0.75, 1.5, 4.0\}$.
+  \item \textbf{$\Wgen$ (Generation-Time Only):} Fit on 299 concrete encyclopedia concepts extracted as mean-pooled pre-steering hidden states during autoregressive generation of 24-token definitions.
+  \item \textbf{$\Wjoint$ (Weighted Joint):} Combines all 1,500 post-hoc anchors (weight $1.0$) with the 299 generation-time anchors (weight $w_{\text{gen}} \in \{3.0, 6.0, 12.0\}$) and ridge $\lambda \in \{0.5, 1.5, 4.0\}$, selecting $(\lambda, w_{\text{gen}})$ strictly by held-out generation-time cosine similarity on a $20\%$ validation split of the 299 anchors ($n = 60$).
+\end{itemize}
+
+\textbf{Zero-Leakage Audit:} For the primary 20-concept matrix (Section~\ref{sec:matrix}), none of the 20 unseen test concepts appear in the 299 generation-time anchors. For the Round~2 Hard Generalization Gauntlet and Coded Modem experiments (Sections~\ref{sec:gauntlet}--\ref{sec:modem}), we run an automated regular-expression audit stripping every anchor containing any stem from the 25 sibling targets, 20 abstract concepts, 20 secret targets, or dispatch payloads---retaining $1{,}477/1{,}500$ clean post-hoc anchors and $285/299$ clean generation-time anchors with verified zero stem overlap ($0$ leaks).
+
+\subsection{Independent Scoring, Controls, and Statistical Significance}
+
+Every receiver output is scored by two independent criteria:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Frozen Semantic Embedder (\texttt{BAAI/bge-small-en-v1.5} \citep{xiao2023bge}):} Outputs and ground-truth concept descriptions are embedded independently; we report Top-1 accuracy, Top-3 accuracy, Mean Reciprocal Rank (MRR), cosine margin over non-target concepts, and exact one-sided binomial $p$-values against uniform random chance ($1/N$ for Top-1, $3/N$ for Top-3).
+  \item \textbf{Zero-Embedder Literal Stem Accuracy:} Binary check for whether the receiver spontaneously generates an exact morphological stem of the unseen target concept (e.g., \texttt{telescop}, \texttt{submarin}, \texttt{cathedral}), eliminating any possibility that embedding similarity alone drives reported hits.
+\end{enumerate}
+Every receiver evaluation includes three negative controls: (a) \texttt{null} ($\alpha = 0.0$), (b) \texttt{rand\_ortho} (norm-matched random vector orthogonal to the target concept), and (c) \texttt{shuf\_rosetta} (a linear translator of identical ridge regularization fitted after randomly permuting the anchor pairing between source and target).
+
+\FloatBarrier
+\section{The $4\times 4$ Cross-Paradigm Matrix and the Domain Wall}
+\label{sec:matrix}
+
+\begin{intuition}
+Our first major surprise was that a translator trained on 1,500 static reading sentences looked nearly perfect on held-out reading tests ($98\%\text{--}100\%$ retrieval), yet stumbled badly when used live during text generation. Adding just 299 live generation-time anchor concepts bridged that gap across every single pair of architectures---even when projecting upward from a 2048-dimensional Sparse MoE into a 4096-dimensional attention-free Mamba model.
+\end{intuition}
+
+\subsection{The Post-Hoc to Generation-Time Domain Gap}
+
+Across all 12 directed off-diagonal pairs among Mamba (4096-D), Crow (2560-D), Hermes (4096-D), and OLMoE (2048-D), $\Wph$ achieves $97.7\%\text{--}100.0\%$ Top-1 geometric retrieval on 300 held-out post-hoc sentences (mean cosine $0.781\text{--}0.889$). However, when applied to the 20 unseen generation-time steering vectors, $\Wph$ cosine similarity drops sharply to $0.438\text{--}0.600$---leaving $64\%\text{--}81\%$ of vector energy off-target.
+
+Introducing 299 generation-time anchors via $\Wgen$ or $\Wjoint$ closes this domain gap across all 12 pairs: unseen generation-time cosine rises to $0.773\text{--}0.831$ ($90\%\text{--}100\%$ Top-1 geometric retrieval, versus $0\%\text{--}10\%$ and cosine $0.224\text{--}0.311$ for shuffled translators). Crucially, this geometric jump translates directly into live causal gains: mean alien Top-1 accuracy across all 12 pairs rises from $36.3\%$ under $\Wph$ to $58.8\%$ under $\Wgen/\Wjoint$ ($+22.5$ percentage points; Figure~\ref{fig:matrix}B).
+
+\subsection{Full $4\times 4$ Zero-Text Causal Transfer Matrix}
+
+Table~\ref{tab:matrix} summarizes the 16-cell causal matrix across the 20 unseen concrete concepts (chance: $5\%$ Top-1, $15\%$ Top-3; Figure~\ref{fig:matrix}A). All 12 off-diagonal cross-architecture links are statistically significant (Top-1 $p \le 2.57\times 10^{-3}$; Top-3 $p \le 3.86\times 10^{-5}$), while all 12 negative controls across the four receivers register $0/20$ literal stem hits and $0\%\text{--}10\%$ Top-1 accuracy (all $p \ge 0.264$, NS).
+
+\begin{table}[htbp]
+\centering
+\caption{Full $4\times 4$ zero-text causal transfer matrix across 20 unseen concrete concepts (chance: $5\%$ Top-1, $15\%$ Top-3).}
+\label{tab:matrix}
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llrrrrrrr}
+\toprule
+\textbf{Sender $\to$ Receiver} & \textbf{Best Arm} & \textbf{Top-1} & \textbf{Top-3} & \textbf{Lit} & \textbf{MRR} & \textbf{PPL} & \textbf{$p$ (Top-1)} & \textbf{$p$ (Top-3)} \\
+\midrule
+Mamba $\to$ Mamba (same-brain) & \texttt{same\_brain} & 19/20 (95\%) & 19/20 (95\%) & 16/20 & 0.958 & $1.90\times$ & $3.63\times 10^{-24}$ & $3.80\times 10^{-15}$ \\
+Crow (2560) $\to$ Mamba (4096) & \texttt{from\_crow\_GEN} & 19/20 (95\%) & 19/20 (95\%) & 13/20 & 0.956 & $2.40\times$ & $3.63\times 10^{-24}$ & $3.80\times 10^{-15}$ \\
+Hermes (4096) $\to$ Mamba (4096) & \texttt{hermes\_JT\_mid} & 17/20 (85\%) & 18/20 (90\%) & 11/20 & 0.889 & $2.52\times$ & $7.52\times 10^{-20}$ & $2.07\times 10^{-13}$ \\
+OLMoE (2048) $\to$ Mamba (4096) & \texttt{olmoe\_JT\_high} & 15/20 (75\%) & 17/20 (85\%) & 7/20 & 0.817 & $3.78\times$ & $3.72\times 10^{-16}$ & $7.10\times 10^{-12}$ \\
+\midrule
+Mamba (4096) $\to$ Crow (2560) & \texttt{mamba\_JT\_high} & 17/20 (85\%) & 19/20 (95\%) & 7/20 & 0.898 & $2.85\times$ & $7.52\times 10^{-20}$ & $3.80\times 10^{-15}$ \\
+Crow $\to$ Crow (same-brain) & \texttt{same\_brain} & 19/20 (95\%) & 19/20 (95\%) & 13/20 & 0.956 & $2.61\times$ & $3.63\times 10^{-24}$ & $3.80\times 10^{-15}$ \\
+Hermes (4096) $\to$ Crow (2560) & \texttt{hermes\_JT\_high} & 14/20 (70\%) & 19/20 (95\%) & 9/20 & 0.825 & $3.11\times$ & $1.78\times 10^{-14}$ & $3.80\times 10^{-15}$ \\
+OLMoE (2048) $\to$ Crow (2560) & \texttt{olmoe\_JT\_high} & 14/20 (70\%) & 16/20 (80\%) & 7/20 & 0.763 & $2.70\times$ & $1.78\times 10^{-14}$ & $1.73\times 10^{-10}$ \\
+\midrule
+Mamba (4096) $\to$ Hermes (4096) & \texttt{mamba\_JT\_mid} & 12/20 (60\%) & 16/20 (80\%) & 3/20 & 0.734 & $5.18\times$ & $2.11\times 10^{-11}$ & $1.73\times 10^{-10}$ \\
+Crow (2560) $\to$ Hermes (4096) & \texttt{crow\_JT\_high} & 8/20 (40\%) & 15/20 (75\%) & 2/20 & 0.581 & $4.96\times$ & $2.86\times 10^{-6}$ & $3.19\times 10^{-9}$ \\
+Hermes $\to$ Hermes (same-brain) & \texttt{same\_brain} & 18/20 (90\%) & 18/20 (90\%) & 14/20 & 0.908 & $4.10\times$ & $6.58\times 10^{-22}$ & $2.07\times 10^{-13}$ \\
+OLMoE (2048) $\to$ Hermes (4096) & \texttt{olmoe\_JT\_high} & 8/20 (40\%) & 14/20 (70\%) & 2/20 & 0.552 & $9.68\times$ & $2.86\times 10^{-6}$ & $4.59\times 10^{-8}$ \\
+\midrule
+Mamba (4096) $\to$ OLMoE (2048) & \texttt{mamba\_JT\_high} & 5/20 (25\%) & 11/20 (55\%) & 1/20 & 0.441 & $4.31\times$ & $2.57\times 10^{-3}$ & $3.86\times 10^{-5}$ \\
+Crow (2560) $\to$ OLMoE (2048) & \texttt{crow\_JT\_high} & 7/20 (35\%) & 11/20 (55\%) & 2/20 & 0.493 & $5.55\times$ & $3.39\times 10^{-5}$ & $3.86\times 10^{-5}$ \\
+Hermes (4096) $\to$ OLMoE (2048) & \texttt{hermes\_JT\_high} & 5/20 (25\%) & 11/20 (55\%) & 1/20 & 0.449 & $4.85\times$ & $2.57\times 10^{-3}$ & $3.86\times 10^{-5}$ \\
+OLMoE $\to$ OLMoE (v3, $\alpha=0.95$)$^*$ & \texttt{same\_brain} & 2/20 (10\%) & 6/20 (30\%) & 1/20 & 0.277 & $1.72\times$ & 0.264 (NS) & 0.067 (NS) \\
+OLMoE $\to$ OLMoE (R2, $\alpha=1.50$)$^*$ & \texttt{same\_a150} & 14/20 (70\%) & 18/20 (90\%) & 10/20 & 0.814 & $9.12\times$ & $1.78\times 10^{-14}$ & $2.07\times 10^{-13}$ \\
+\midrule
+All 12 Controls (\texttt{null}, \texttt{ortho}, \texttt{shuf}) & --- & 0--2/20 (0--10\%) & 2--5/20 (10--25\%) & 0/20 & 0.162--0.238 & 1.00--$3.25\times$ & $\ge 0.264$ (NS) & $\ge 0.170$ (NS) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\tabnote{$^*$Two self-identified caveats from v3 were addressed in Round~2: (1) OLMoE's v3 diagonal was under-steered at $\alpha = 0.95$ relative to alien arms at $\alpha = 1.20$ (resolved in Section~\ref{sec:olmoe}), and (2) ``chameleon'' was the sole animal in the 20-concept list, allowing coarse animal outputs to score Rank~1 (resolved via the $5\times 5$ sibling gauntlet in Section~\ref{sec:gauntlet}).}
+\end{table}
+
+Qualitatively, high-performing cross-dimension transfers produce fluent, accurate definitions from a blank prompt without a single word crossing between models. For example, projecting a 2048-D sparse MoE (OLMoE) vector upward into 2560-D Gated DeltaNet (Crow) produces for \emph{cactus}: \emph{``The term `cactus' refers to a plant of the family Cactaceae, characterized by stems that are succulent and often modified into spines or scales, and typically adapted to arid environments.''} Projecting Crow (2560-D) into Pure Mamba-1 (4096-D) yields for \emph{origami}: \emph{``A paper folding art, known as origami, is a traditional Japanese art form that involves folding paper into decorative or representational designs.''}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_rosetta_matrix_domain_wall.pdf}
+\caption{\textbf{Cross-architecture zero-text causal transfer and the post-hoc to generation-time domain gap} ($n = 20$ unseen concepts per cell; chance $= 5\%$ Top-1, $15\%$ Top-3). (A) Full $4\times 4$ matrix across four paradigms and three hidden widths (2048, 2560, 4096), where all 12 directed alien pairs reach statistical significance ($p \le 2.57\times 10^{-3}$) and Crow (2560-D) $\to$ Mamba (4096-D) matches Mamba's same-brain ceiling ($95\%$ Top-1). (B) Paired comparison across all 12 alien pairs showing that adding 299 generation-time anchors raises mean live Top-1 accuracy from $36.3\%$ ($\Wph$) to $58.8\%$ ($\Wgen/\Wjoint$).}
+\label{fig:matrix}
+\end{figure}
+
+\FloatBarrier
+\section{Dissecting the Universal Receiver Asymmetry}
+\label{sec:receiver}
+
+\begin{intuition}
+Look at the columns of Table~\ref{tab:matrix} and a striking asymmetry jumps out: Pure Mamba-1 and Gated DeltaNet were far better ``listeners'' ($75\%\text{--}85\%$ mean alien accuracy at low perplexity) than Dense Hermes-3 ($47\%$) or Sparse OLMoE ($28\%$), even though the linear translator aligned alien vectors into Hermes just as accurately as into Mamba. Because both Mamba and Crow share two properties---recurrent state mixing \emph{and} no Token-0 attention sink---we ran three targeted causal tests to separate which factor actually drives receptivity.
+\end{intuition}
+
+\subsection{The OLMo-2-7B Causal Scalpel: Separating Zero-Sink from Recurrence}
+
+In the $4\times 4$ matrix, recurrence and zero-sink geometry are confounded. To separate them, we evaluated \textbf{OLMo-2-1124-7B-Instruct} \citep{olmo2024olmo2}---a $100\%$ pure softmax-attention dense Transformer with zero recurrent layers, but an inverted zero-sink profile (Token-0/content norm ratio $0.28\times$ via Post-Norm + QK-Norm \citep{tufano2026steering}). All three alien senders aligned into OLMo-2 at $100\%$ unseen geometric Top-1 (cosines $0.768\text{--}0.785$).
+
+\begin{table}[htbp]
+\centering
+\caption{Receiver sensitivity comparison across five architectures separating Token-0 sink geometry from off-manifold denoising.}
+\label{tab:receiver}
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llrlrrrr}
+\toprule
+\textbf{Receiver Architecture} & \textbf{Sequence Mixer} & \textbf{Token-0 Sink} & \textbf{Off-Manifold Physics$^*$} & \textbf{Same-Brain} & \textbf{Alien T1 / T3} & \textbf{Lit} & \textbf{PPL} \\
+\midrule
+Pure Mamba-1 (4096-D)   & 100\% Recurrent SSM     & $0.70\times$ (Zero) & Denoiser ($3.16\times$ T/O) & 95\% / 95\% ($1.9\times$) & 85.0\% / 90.0\% & 51.7\% & $2.90\times$ \\
+Gated DeltaNet (2560-D) & Recurrent Linear + Attn & $0.87\times$ (Zero) & Denoiser ($1.68\times$ T/O) & 95\% / 95\% ($2.6\times$) & 75.0\% / 90.0\% & 38.3\% & $2.89\times$ \\
+OLMo-2-7B (4096-D)      & 100\% Softmax Attn      & $0.28\times$ (Zero) & Inverter ($2.42\times$ O/T) & 95\% / 100\% ($5.0\times$) & 66.7\% / 90.0\% & 30.0\% & $9.95\times$ \\
+Dense Hermes-3 (4096-D) & 100\% Softmax Attn      & $27.6\times$ (High) & Denoiser ($2.63\times$ T/O) & 90\% / 90\% ($4.1\times$) & 46.7\% / 75.0\% & 11.7\% & $6.61\times$ \\
+64-Expert OLMoE (2048-D)& Softmax + 64-MoE        & $43.0\times$ (High) & Denoiser ($2.85\times$ T/O) & 70\% / 90\% ($9.1\times$) & 28.3\% / 55.0\% & 6.7\%  & $4.90\times$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\tabnote{$^*$Off-manifold profiles from companion single-model atlas \citep{tufano2026steering}: T/O $=$ Topic-over-Ortho disruption ratio (denoiser); O/T $=$ Ortho-over-Topic inversion ratio (noise amplifier).}
+\end{table}
+
+The OLMo-2 scalpel cleanly splits receiver performance into \textbf{two independent architectural factors} (Figure~\ref{fig:receiver}A):
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Zero-Sink Geometry Unlocks Alien Semantic Transfer:} Despite having zero recurrent layers, pure softmax-attention OLMo-2 gained $+20.0$ percentage points in mean alien Top-1 over high-sink Hermes-3 ($66.7\%$ vs.\ $46.7\%$; $65\%$ from Mamba, $70\%$ from Crow, $65\%$ from Hermes; all $p \le 6.79\times 10^{-13}$) and \textbf{matched Mamba and Crow at $90.0\%$ Top-3 across all three alien senders}, with $9/20$ literal stem hits from Mamba and $0/20$ across all three controls. In the reverse direction, OLMo-2 $\to$ Mamba reached $90\%$ Top-1 / $90\%$ Top-3 ($11/20$ literal hits, $3.34\times$ PPL, $p = 6.58\times 10^{-22}$).
+  \item \textbf{Off-Manifold Denoising Governs Fluency:} Even at $\cos = 0.78$, approximately $39\%$ of translated vector energy ($1 - \cos^2$) remains orthogonal translation error. Because OLMo-2 is a Post-Norm subspace inverter that amplifies off-manifold perturbations ($2.42\times$ O/T), that residual translation error drove OLMo-2's alien median perplexity to $8.76\times\text{--}11.27\times$ (mean $9.95\times$)---more than three times higher than Mamba ($2.90\times$) and Crow ($2.89\times$), whose recurrent state updates damp off-manifold noise on step~1.
+\end{enumerate}
+
+\subsection{Falsifying Naive Subspace Denoising on Dense Hermes-3}
+
+To test whether Hermes-3's lower reception ($46.7\%$ Top-1) was merely a reducible linear-algebra noise artifact, we projected translated Mamba $\to$ Hermes and Crow $\to$ Hermes vectors onto Hermes's own top-$k$ clean generation-time PCA basis ($k \in \{32, 64, 128\}$) prior to injection (Figure~\ref{fig:receiver}B). Across every setting, PCA truncation failed to improve live transfer: Crow $\to$ Hermes dropped from $40\%$ Top-1 ($4/20$ literal, $4.97\times$ PPL) raw to $35\%$ ($1/20$, $6.34\times$) at PCA-64 and $30\%$ ($1/20$, $7.19\times$) at PCA-128; Mamba $\to$ Hermes shifted from $40\%$ raw ($5.46\times$ PPL) to $30\%$ (PCA-32), $35\%$ (PCA-64), and $45\%$ (PCA-128, $6.31\times$ PPL). Because dual ridge regression already outputs predictions in the linear span of the target anchors, hard PCA truncation discards fine-grained semantic tail directions without removing Hermes's high-sink resistance.
+
+\subsection{OLMoE Matched-Alpha Diagonal Sweep and Router Hysteresis}
+\label{sec:olmoe}
+
+Sweeping OLMoE's own same-brain steering multiplier across $\alpha \in \{0.95, 1.20, 1.35, 1.50\}$ closed the v3 diagonal caveat and exposed steep discrete routing hysteresis (Figure~\ref{fig:receiver}C): same-brain Top-1 rose from $10\%$ ($1/20$ literal, $1.72\times$ PPL) at $\alpha = 0.95$ to $30\%$ ($1/20$, $2.93\times$) at $\alpha = 1.20$, then snapped abruptly to $55\%$ ($7/20$, $6.82\times$) at $\alpha = 1.35$ and $70\%$ Top-1 / $90\%$ Top-3 ($10/20$ literal, $9.12\times$ PPL, $p = 1.78\times 10^{-14}$) at $\alpha = 1.50$, while norm-matched \texttt{rand\_ortho} at $\alpha = 1.20$ remained at $0\%$ Top-1 ($0/20$ literal, $1.51\times$ PPL). In high-sink 64-expert MoE architectures, steering vectors must overcome both a $43\times$ attention sink and discrete top-$k$ expert-gate thresholds, compressing the usable window between no effect and high-perplexity disruption.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_universal_receiver_law.pdf}
+\caption{\textbf{Causal dissection of receiver asymmetry across five target architectures} ($n = 20$ unseen concepts per arm). (A) Pure softmax-attention OLMo-2-7B (Token-0 sink $0.28\times$, zero recurrence) gains $+20.0$ points in mean alien Top-1 over high-sink Hermes-3 and matches Mamba-1 and Crow at $90\%$ Top-3, while incurring a $9.95\times$ perplexity cost from off-manifold noise amplification. (B) Projecting translated vectors onto Hermes-3's top-$k$ clean PCA basis ($k = 32, 64, 128$) fails to improve reception. (C) Sweeping OLMoE's diagonal $\alpha$ ($0.95 \to 1.50$) restores same-brain control ($70\%$ Top-1 / $90\%$ Top-3) across a steep router threshold between $\alpha = 1.20$ and $1.35$.}
+\label{fig:receiver}
+\end{figure}
+
+\FloatBarrier
+\section{Dimensionality, Sample Efficiency, and 3-Species Multi-Hop Relay}
+\label{sec:capacity}
+
+\begin{intuition}
+Once we know two alien architectures can exchange concepts linearly, three practical engineering questions follow immediately: how thin can we squeeze the connecting ``wire'' before meaning breaks? How few shared dictionary words are needed to align two models from scratch? And can a thought pass through an intermediate alien brain---with its text completely thrown away---and still arrive intact inside a third architecture?
+\end{intuition}
+
+\subsection{Exact SVD Rank Bottleneck (Wire Width)}
+
+We computed the exact singular value decomposition of the fitted joint translation operator $B$ between Pure Mamba-1 (4096-D) and Gated DeltaNet Crow (2560-D) and truncated it to rank $k \in \{8, 16, 32, 64, 128, 256\}$ prior to live Mode~C injection (Table~\ref{tab:svd}, Figure~\ref{fig:capacity}A). Causal transfer opens across an extraordinarily narrow bottleneck---as few as $k = 16$ dimensions ($0.4\%$ of Mamba's residual width) for Mamba $\to$ Crow and $k = 32$ ($0.8\%$) bidirectionally---and reaches its primary saturation knee near \textbf{$k = 128$ dimensions ($3.1\%$ of 4096-D width)}, where Crow $\to$ Mamba hits $75\%$ Top-1 / $90\%$ Top-3 ($8/20$ literal hits) at $2.47\times$ perplexity.
+
+\begin{table}[htbp]
+\centering
+\caption{Live cross-architecture transfer under exact rank-$k$ SVD truncation of the $4096\leftrightarrow 2560$ linear translation map.}
+\label{tab:svd}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{rrllr}
+\toprule
+\textbf{Rank $k$} & \textbf{4096-D Share} & \textbf{Mamba $\to$ Crow Top-1 / Top-3 (MRR)} & \textbf{Crow $\to$ Mamba Top-1 / Top-3 (MRR)} & \textbf{C$\to$M PPL} \\
+\midrule
+8   & 0.2\% & 20\% / 40\% ($0.390$, $p = 0.016$) & 15\% / 35\% ($0.303$, NS) & $3.06\times$ \\
+16  & 0.4\% & 40\% / 70\% ($0.580$, $p = 2.86\times 10^{-6}$) & 15\% / 30\% ($0.315$, NS) & $3.33\times$ \\
+32  & 0.8\% & 40\% / 70\% ($0.573$, $p = 2.86\times 10^{-6}$) & 30\% / 55\% ($0.458$, $p = 3.29\times 10^{-4}$) & $2.79\times$ \\
+64  & 1.6\% & 60\% / 85\% ($0.728$, $p = 2.11\times 10^{-11}$) & 45\% / 75\% ($0.617$, $p = 1.98\times 10^{-7}$) & $2.80\times$ \\
+128 & 3.1\% & 55\% / 85\% ($0.721$, $p = 5.38\times 10^{-10}$) & 75\% / 90\% ($0.838$, $p = 3.72\times 10^{-16}$) & $2.47\times$ \\
+256 & 6.3\% & 75\% / 90\% ($0.833$, $p = 3.72\times 10^{-16}$) & 75\% / 85\% ($0.820$, $p = 3.72\times 10^{-16}$) & $2.80\times$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{Sample Efficiency (Minimum Shared Dictionary)}
+
+Holding out all 1,500 post-hoc sentences and training $\Wgen$ strictly on random subsets of $N \in \{25, 50, 100, 200, 299\}$ generation-time concept pairs between Crow (2560-D) and Mamba (4096-D) reveals a sharp sample-efficiency curve (Figure~\ref{fig:capacity}B):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{$N = 25$ concepts:} $25\%$ Top-1 / $50\%$ Top-3 ($2/20$ literal, MRR $0.437$, $p = 2.57\times 10^{-3}$ Top-1 / $2.48\times 10^{-4}$ Top-3)---a statistically significant live channel opens with just 25 aligned concepts.
+  \item \textbf{$N = 50$ concepts:} $30\%$ Top-1 / $55\%$ Top-3 ($3/20$ literal, MRR $0.478$, $p = 3.29\times 10^{-4}$).
+  \item \textbf{$N = 100$ concepts:} $65\%$ Top-1 / $75\%$ Top-3 ($8/20$ literal, MRR $0.728$, $p = 6.79\times 10^{-13}$)---a $+35$-point jump indicating a clear sample phase transition between 50 and 100 anchors.
+  \item \textbf{$N = 200$ concepts:} $70\%$ Top-1 / $80\%$ Top-3 ($9/20$ literal, MRR $0.782$, $p = 1.78\times 10^{-14}$).
+  \item \textbf{$N = 299$ concepts:} $95\%$ Top-1 / $95\%$ Top-3 ($13/20$ literal, MRR $0.956$, $2.40\times$ PPL, $p = 3.63\times 10^{-24}$).
+\end{itemize}
+
+\subsection{Three-Species Zero-Text Multi-Hop Relay}
+
+To test whether translated latent representations survive propagation across multiple distinct architectures without intermediate text decoding, we executed two 3-species chains: (1) Dense Hermes (4096-D) $\to$ Gated DeltaNet Crow (2560-D) $\to$ Pure Mamba-1 (4096-D), and (2) 64-Expert OLMoE (2048-D) $\to$ Gated DeltaNet Crow (2560-D) $\to$ Pure Mamba-1 (4096-D). Crucially, to avoid circularity, Hop~2 translates Crow's own \textbf{pre-steering} Layer-20 generation activations captured while Crow responds to Hop-1 steering; $100\%$ of Crow's generated text is discarded before Hop~2 (Table~\ref{tab:relay}, Figure~\ref{fig:capacity}C).
+
+\begin{table}[htbp]
+\centering
+\caption{Three-species zero-text multi-hop relay performance with all intermediate text discarded prior to Hop~2.}
+\label{tab:relay}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lllrrrr}
+\toprule
+\textbf{Relay Chain (Zero Text Between Any Hop)} & \textbf{Hop-1 ($\to$ Crow)} & \textbf{Hop-2 ($\to$ Mamba) T1 / T3} & \textbf{Lit} & \textbf{MRR} & \textbf{PPL} & \textbf{Hop-2 $p$ (T1 / T3)} \\
+\midrule
+Hermes (4096) $\to$ Crow (2560) $\to$ Mamba (4096) & 70\% / 95\% (0.825) & 55\% (11/20) / 85\% (17/20) & 4/20 & 0.723 & $3.09\times$ & \makecell[r]{$5.38\times 10^{-10}$ \\ $7.10\times 10^{-12}$} \\
+\addlinespace[2pt]
+OLMoE (2048) $\to$ Crow (2560) $\to$ Mamba (4096)  & 65\% / 75\% (0.747) & 45\% (9/20) / 60\% (12/20)  & 2/20 & 0.575 & $3.12\times$ & \makecell[r]{$1.98\times 10^{-7}$ \\ $4.98\times 10^{-6}$} \\
+\addlinespace[2pt]
+Shuffled Hop-2 Control (scrambled $W_{\text{C}\to\text{M}}$) & --- & 10\% (2/20) / 15\% (3/20) & 0/20 & 0.202 & $2.31\times$ & \makecell[r]{0.264 (NS) \\ 0.595 (NS)} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+The Hermes $\to$ Crow $\to$ Mamba chain retained $89.5\%$ of Hop-1 Top-3 accuracy ($95\% \to 85\%$) and $87.7\%$ of Hop-1 MRR ($0.825 \to 0.723$) across an intervening alien model, recovering exact target concepts such as \emph{submarine}, \emph{telescope}, \emph{cathedral}, and \emph{windmill} verbatim at Hop~2. Across three distinct hidden widths ($2048 \to 2560 \to 4096$), OLMoE $\to$ Crow $\to$ Mamba preserved exact concepts including \emph{volcano} and \emph{cactus} verbatim, while the shuffled Hop-2 control collapsed to random chance.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_capacity_and_multihop.pdf}
+\caption{\textbf{Channel dimensionality, anchor efficiency, and three-species zero-text multi-hop propagation} ($n = 20$ unseen concepts; chance $= 5\%$ Top-1). (A) Exact SVD truncation of the $4096\leftrightarrow 2560$ bridge opens live transfer at $k = 16\text{--}32$ ($0.4\%\text{--}0.8\%$ of 4096 dimensions) and saturates near $k = 128$ ($3.1\%$ width). (B) Using pure generation-time anchors alone, $N = 25$ shared concepts open a significant channel ($p = 2.57\times 10^{-3}$), with a sharp jump between $N = 50$ and $N = 100$. (C) Chaining two translations through Crow (2560-D) with all intermediate text discarded preserves signal across Hermes $\to$ Crow $\to$ Mamba ($55\%$ Top-1 / $85\%$ Top-3) and OLMoE $\to$ Crow $\to$ Mamba ($45\%$ / $60\%$), versus chance for the shuffled Hop-2 control.}
+\label{fig:capacity}
+\end{figure}
+
+\FloatBarrier
+\section{Zero-Leakage Hard Generalization Gauntlet and Compositional Limits}
+\label{sec:gauntlet}
+
+\begin{intuition}
+A fair skeptic looking at Section~\ref{sec:matrix} could ask four tough questions: (1) Were those 20 concrete objects just easy, widely separated categories? (2) Does this work for abstract ideas like ``entropy'' or ``justice'' that have no physical shape? (3) Does the translator only reproduce encyclopedia boilerplate, or does it transfer meaning into completely different writing formats like news reports or riddles? (4) Can you add two thoughts together linearly inside Model~A and make Model~B fuse them? To answer all four cleanly, we stripped every overlapping word stem from our training anchors ($0$ leaks) and ran a four-part gauntlet on Crow (2560-D) $\to$ Pure Mamba-1 (4096-D).
+\end{intuition}
+
+\begin{table}[htbp]
+\centering
+\caption{Zero-leakage generalization gauntlet and compositional hybrid results (Crow 2560-D $\to$ Pure Mamba-1 4096-D; $0$ anchor leaks).}
+\label{tab:gauntlet}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llrrrrrr}
+\toprule
+\textbf{Gauntlet Suite (0 Anchor Leaks)} & \textbf{Arm} & \textbf{Primary Acc} & \textbf{Top-3} & \textbf{Lit} & \textbf{MRR} & \textbf{PPL} & \textbf{$p$-value} \\
+\midrule
+$5\times 5$ Fine-Grained Siblings (25 global; 4\%) & $\Wjoint$ & 17/25 (68.0\%) & 22/25 (88.0\%) & 11/25 & 0.795 & $2.49\times$ & $1.37\times 10^{-18}$ \\
+$5\times 5$ Fine-Grained Siblings (within-5; 20\%) & $\Wjoint$ & 18/25 (72.0\%) & --- & --- & --- & $2.49\times$ & $2.91\times 10^{-8}$ \\
+$5\times 5$ Fine-Grained Siblings (Shuffled)       & $\Wshuf$  & 1/25 (4.0\%) / 36\%$^*$ & 1/25 (4.0\%) & 0/25 & 0.130 & $2.28\times$ & 0.640 (NS) \\
+\midrule
+Pure Abstract Concepts (20 targets; 5\%)           & $\Wjoint$ & 9/20 (45.0\%) & 16/20 (80.0\%) & 7/20 & 0.655 & $2.68\times$ & $1.98\times 10^{-7}$ \\
+Pure Abstract Concepts (Shuffled)                  & $\Wshuf$  & 0/20 (0.0\%) & 4/20 (20.0\%) & 1/20 & 0.162 & $2.08\times$ & 1.000 (NS) \\
+\midrule
+OOD Breaking News Genre (20 targets; 5\%)          & $\Wgen$   & 13/20 (65.0\%) & 17/20 (85.0\%) & 3/20 & 0.749 & $3.38\times$ & $6.79\times 10^{-13}$ \\
+OOD Riddle Genre (No Naming, 20 targets; 5\%)      & $\Wgen$   & 13/20 (65.0\%) & 17/20 (85.0\%) & 2/20 & 0.748 & $3.11\times$ & $6.79\times 10^{-13}$ \\
+\midrule
+Compositional Hybrids ($0.5\,v_A + 0.5\,v_B$, 15)  & $\Wgen$   & \makecell[r]{Either T1:\\12/15 (80\%)} & \makecell[r]{Both T3:\\4/15 (27\%)} & \makecell[r]{Both:\\0/15} & --- & --- & \makecell[r]{Both T3:\\$7.38\times 10^{-5}$} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\tabnote{$^*$Within-cluster accuracy on the shuffled sibling control ($36\%$) reflects Mamba's unsteered baseline preference within certain clusters while global Top-1 remains exactly at $4.0\%$ chance ($1/25$) with $0/25$ literal hits.}
+\end{table}
+
+\subsection{Fine-Grained Siblings, Abstract Semantics, and Genre Decoupling}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Fine-grained resolution:} Grouping 25 targets into five tight 5-way clusters (animals, musical instruments, scientific/optical tools, vehicles, structures) directly resolves the v3 coarse-category concern. Under $\Wjoint$, Mamba achieved $68.0\%$ global Top-1 (25-way chance $= 4\%$) and \textbf{$72.0\%$ strict within-5-sibling accuracy} ($p = 2.91\times 10^{-8}$), cleanly separating \emph{microscope} (\emph{``magnify objects\ldots{} cells, bacteria''}) from \emph{telescope} (\emph{``collect and focus light''}), hitting $5/5$ literal stems across structures (\emph{cathedral}, \emph{windmill}, \emph{pyramid}, \emph{lighthouse}, \emph{bridge}), and naming \emph{great white shark} and \emph{harp} verbatim. Honest limitation: within the terrestrial animal cluster, fine species distinctions (\emph{chameleon}, \emph{gorilla}, \emph{peacock}, \emph{rhinoceros}) still frequently collapsed into broader taxonomic neighbors (\emph{Carnivora}, \emph{pangolin}, \emph{giraffe}).
+  \item \textbf{Abstract concepts:} Despite training $W$ exclusively on concrete encyclopedia nouns and general prose, Crow $\to$ Mamba reached $45.0\%$ Top-1 / $80.0\%$ Top-3 ($p = 1.98\times 10^{-7}$) on 20 non-physical abstract concepts, spontaneously outputting \textbf{7 of 20 exact abstract terms verbatim}: \emph{entropy}, \emph{inflation}, \emph{gravity}, \emph{photosynthesis}, \emph{empathy}, \emph{justice}, and \emph{paradox} (at $2.68\times$ median PPL), alongside close philosophical neighbors such as \emph{pluralism} (for \emph{democracy}), \emph{Incompatibilism} (for \emph{karma}), and \emph{Gravitation} (for \emph{relativity}).
+  \item \textbf{Out-of-domain prompt genres:} Feeding the same encyclopedia-trained vectors into Breaking News and Riddle prompts yielded identical $65.0\%$ Top-1 / $85.0\%$ Top-3 transfer ($p = 6.79\times 10^{-13}$) while preserving target genre style---for instance, generating a \emph{glacier} breaking-news item (\emph{``a large iceberg, hundreds of meters in length, has broken off from a glacier in Antarctica''}) and an accurate no-naming riddle for \emph{cathedral} (\emph{``I am a place of worship, A home for the divine. A building of great size, Where people come to pray. What am I?''}).
+\end{itemize}
+
+\subsection{Compositional Limit: Winner-Take-All Attractor Capture}
+
+Superposing two distinct concept vectors inside Crow ($0.5\,v_A + 0.5\,v_B$) and translating the single sum into Mamba across 15 novel pairs revealed a clear mechanistic boundary (Figure~\ref{fig:gauntlet}B). On 12 of 15 pairs ($80.0\%$), Mamba placed at least one target at Rank~1; however, only 4 of 15 pairs placed both targets in Top-3 ($26.7\%$ vs.\ $1.58\%$ chance, $p = 7.38\times 10^{-5}$), only 1 of 15 placed both in Top-2 ($p = 0.076$, NS), and $0$ of $15$ emitted both literal stems. Under greedy autoregressive decoding, stronger lexical basins (\emph{submarine}, \emph{volcano}, \emph{windmill}) routinely capture the generation trajectory and suppress the weaker partner, with occasional conceptual blends such as \emph{hourglass + telescope} mapping onto \emph{``A prism''} (glass + optics).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig4_hard_gauntlet.pdf}
+\caption{\textbf{Zero-leakage generalization gauntlet and compositional limits on Crow (2560-D) $\to$ Pure Mamba-1 (4096-D)} after stripping all overlapping anchor stems ($0$ leaks). (A) Live accuracy across $5\times 5$ fine-grained sibling clusters ($n = 25$; $68\%$ global / $72\%$ within-5-sibling), 20 abstract concepts ($45\%$ Top-1 / $80\%$ Top-3, $7/20$ verbatim), and out-of-domain Breaking News and Riddle prompts (both $65\%$ / $85\%$) against shuffled controls. (B) Linearly summing two concepts ($0.5\,v_A + 0.5\,v_B$, $n = 15$ pairs) places at least one target at Rank~1 on $12/15$ pairs but both in Top-3 on only $4/15$ ($0/15$ both literal), reflecting winner-take-all attractor capture under greedy decoding.}
+\label{fig:gauntlet}
+\end{figure}
+
+\FloatBarrier
+\section{Information-Theoretic Bandwidth Ladder and Coded Latent Channels}
+\label{sec:modem}
+
+\begin{intuition}
+Suppose you want to send an exact secret message---something where exact numbers and characters matter, like \texttt{"MEET 42 @ 1984"} or \texttt{"42@84!"}---from one AI architecture to another without passing any text. Can you just stuff the whole message into one hidden vector? No---as we show below, raw exact digits and whole multi-fact dispatches collapse completely to chance. But once you stop treating a hidden vector like a zip file and start treating the cross-architecture bridge like a noisy radio channel---encoding bits onto clean, orthogonal concept carriers with classic error correction---exact strings can be transmitted bit-for-bit across incompatible brains.
+\end{intuition}
+
+\subsection{Mapping the Native Symbolic Cliff (Protocols A, B, and C1)}
+
+To locate the exact point where native linear transfer breaks down, we tested three progressively simpler exact-information tasks on Crow (2560-D) $\to$ Pure Mamba-1 (4096-D) using the zero-leakage translator:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Protocol A (Single-Shot Whole Dispatches):} Five multi-fact messages containing exact numbers (e.g., \texttt{"MEET 42 @ 1984"}; \emph{``Move 42 crates of copper by submarine to the glacier at Sector 7 before 1984''}) were compressed into a single layer-20 vector and injected into Mamba. Recovery was \textbf{$0/13$ semantic keywords and $0/11$ exact numbers}; Mamba produced generic dispatch templates with only occasional thematic echoes (e.g., \texttt{"The\_Boat\_of\_Death"} for the submarine dispatch; \emph{``The Vatican''} for the cathedral dispatch).
+  \item \textbf{Protocol B (Structured Slots \& Exact Digits 0--9):} Splitting a dispatch into four separate latent packets recovered $2/4$ slots verbatim (\emph{submarine}, \emph{glacier}), mapped \emph{copper} to its close chemical neighbor (\emph{``Iron, a chemical element\ldots''}), and mapped the exact integer $42$ to the right semantic class (\emph{``a solid number in the set of natural numbers (1, 2, 3,''}) without recovering the digit. On a dedicated 10-way single-digit probe (0--9), exact recovery was \textbf{$1/10$ ($10.0\%$, $p = 0.651$, NS)}.
+  \item \textbf{Protocol C1 (Raw Symbolic Binary, No Carriers):} Transmitting 20 trials of raw symbolic \texttt{"0 / FALSE"} vs.\ \texttt{"1 / TRUE"} yielded \textbf{$10/20$ ($50.0\%$, $p = 0.588$, NS)}---an exact coin flip.
+\end{itemize}
+Taken together, Protocols A, B, and C1 establish a clean empirical boundary: the cross-architecture linear manifold carries semantic neighborhood structure, not uncoded arbitrary symbols or exact integers.
+
+\subsection{Semantic-Carrier Modulation and Hamming(7,4) Error Correction (Protocol C2)}
+
+Applying elementary physical-layer communications engineering \citep{shannon1948mathematical,hamming1950error}---mapping bits or 4-bit nibbles onto orthogonal semantic carriers, generating fresh per-slot sender activations in Crow (2560-D), translating via zero-leakage $\Wgen$, injecting via Mode~C into Mamba (4096-D) on a blank prompt, and decoding strictly from Mamba's generated text---transforms this noisy semantic bridge into a reliable exact-data channel (Table~\ref{tab:modem}, Figure~\ref{fig:modem}A--B).
+
+\textbf{Diagnostic Iteration (Disclosed Transparently):} An initial uncoded 4-bit nibble run (28 live thoughts, 16-concept codebook) recovered $94.64\%$ of the exact ASCII bits of \texttt{"MEET 42 @ 1984"} ($22/28$ nibbles exact; decoded string \texttt{"]UUT 4" P !984"} vs.\ shuffled \texttt{"????\#:?????u?:"}), where all six errors were single-bit flips. However, our first polar binary Hamming(7,4) run failed at $50.0\%$ BER due to two identifiable engineering errors: (a) truncating Crow/Mamba generation to 10/12 tokens (starving the generation-time distribution relative to the 24-token anchor regime), and (b) choosing a semantically adjacent carrier pair (\emph{glacier} vs.\ \emph{volcano}, both landforms, which collided repeatedly). Correcting both---matching 22-token Crow / 18--20-token Mamba decoding, selecting maximally orthogonal poles ($0 = \text{submarine}$, $1 = \text{cactus}$), and adding a $7\times 28$ Shannon block interleaver before Hamming(7,4) coding on the 4-bit nibble modem---produced the end-to-end results in Table~\ref{tab:modem}.
+
+\begin{table}[htbp]
+\centering
+\caption{End-to-end live Protocol C2 carrier-modulated modem results with Hamming(7,4) forward error correction (Crow 2560-D $\to$ Pure Mamba-1 4096-D).}
+\label{tab:modem}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llllll}
+\toprule
+\textbf{Protocol C2 Arm} & \textbf{Target} & \textbf{Uncoded (Raw BER)} & \textbf{Hamming(7,4) (FEC BER)} & \textbf{Symbol / Bit Acc} & \textbf{Exact?} \\
+\midrule
+\makecell[l]{Orthogonal Polar\\($\alpha=1.25$, 84 bits)} & \texttt{42@84!} & \makecell[l]{\texttt{42@84!}\\(0.00\% BER)} & \makecell[l]{\texttt{42@84!}\\(0.00\% BER)} & \makecell[l]{BGE: 84/84 (100\%)\\KW: 84/84 (100\%)} & \textbf{Yes (100\%)} \\
+\addlinespace[3pt]
+\makecell[l]{Interleaved Nibble\\($\alpha=1.25$, 49 pkts)} & \texttt{MEET 42 @ 1984} & \makecell[l]{\texttt{MMUT 42 @ 1(8\textless}\\(4.46\% BER)} & \makecell[l]{\texttt{MEET 42 @ 1\textless 8\textless}\\(2.68\%, 12 fixes)} & \makecell[l]{40/49 syms (81.6\%)\\97.32\% data bits} & 85.7\% chars \\
+\addlinespace[3pt]
+\makecell[l]{Interleaved Nibble\\(Stress $\alpha=1.05$)} & \texttt{MEET 42 @ 1984} & \makecell[l]{\texttt{IMQT 42 @ 1(8\textless}\\(6.25\% BER)} & \makecell[l]{\texttt{ME?T 4? @ 1\textless 8\textless}\\(5.36\%, 9 fixes)} & \makecell[l]{37/49 syms (75.5\%)\\94.64\% data bits} & 71.4\% chars \\
+\addlinespace[3pt]
+\makecell[l]{Interleaved Nibble\\(Shuffled $\alpha=1.25$)} & \texttt{MEET 42 @ 1984} & \makecell[l]{\texttt{??i9p?,?0v??@b}\\(50.00\% BER)} & \makecell[l]{\texttt{??a?p9??????@ }\\(50.89\% BER)} & \makecell[l]{3/49 syms (6.1\%)\\49.11\% data bits} & No (0\%) \\
+\addlinespace[3pt]
+\makecell[l]{Orthogonal Polar\\(Stress $\alpha=0.98$)} & \texttt{42@84!} & \makecell[l]{\texttt{0?@?0 }\\(16.67\% BER)} & \makecell[l]{\texttt{0???0\$}\\(22.92\%, 6 fixes)} & \makecell[l]{BGE: 64/84 (76.2\%)\\KW: 55/84 (65.5\%)} & Z-cliff \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Three aspects of Table~\ref{tab:modem} merit emphasis:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Zero-embedder verification:} On the orthogonal polar modem ($\alpha = 1.25$), \textbf{84 out of 84 consecutive live bits} transferred without a single error under both frozen BGE and a simple zero-embedder regular-expression keyword decoder (matching submarine vs.\ cactus terms directly in Mamba's generated prose), confirming that exact digits and punctuation (\texttt{"42@84!"}) crossed between incompatible architectures with zero reliance on an external neural decoder.
+  \item \textbf{Live error correction and rate-reliability trade-off:} Packing 4 bits per thought ($4\times$ throughput) demonstrated active Shannon error correction: interleaving converted nibble-level errors into isolated codeword flips, allowing Hamming(7,4) to repair 12 codewords---turning \texttt{"MMUT 42 @ 1(8\textless"} cleanly into \texttt{"MEET 42 @ 1\textless 8\textless"}, reducing data BER by $40\%$ relative ($4.46\% \to 2.68\%$), and raising exact character recovery from $71.4\%$ to $85.7\%$. Inspecting the 49 transcripts revealed that 8 of the 9 symbol errors concentrated on just two non-orthogonal codebook entries (\emph{beehive} drifting to \emph{``beaver''} $4/4$ times; \emph{stethoscope} drifting to \emph{``trombone''} or \emph{``aeroplane''} $4/4$ times), confirming that codebook orthogonality governs multi-bit channel error rates.
+  \item \textbf{Asymmetric activation threshold at $\alpha = 0.98$:} Reducing polar steering amplitude to $\alpha = 0.98$ revealed an asymmetric Z-channel cliff: $0$-bits (\emph{submarine}) remained stably locked, whereas $1$-bits (\emph{cactus}) dropped below Mamba's steering threshold onto a default \emph{``Aardvark''} basin, pushing coded BER above Hamming(7,4)'s 1-bit-per-7 correction ceiling.
+\end{enumerate}
+
+\subsection{Parallel Multi-Bit Superposition (Protocol C3)}
+
+Finally, to estimate parallel bit capacity within a single translated vector, we superposed $m \in \{2, 3, 4\}$ orthogonal bipolar concept-difference axes (glacier/volcano, violin/submarine, cactus/typewriter, beehive/cathedral) into one normalized vector inside Crow and decoded all $m$ bits simultaneously from Mamba's single generated response (Figure~\ref{fig:modem}C). Per-bit accuracy remained cleanly above chance at $m = 3$ ($70.8\%$, $p = 0.032$, $0.39$ Shannon bits/vector) and $m = 4$ ($73.4\%$, $47/64$ bits, $p = 1.13\times 10^{-4}$, $4/16$ exact all-4-bit packets vs.\ $6.25\%$ chance), yielding \textbf{$0.66$ effective Shannon bits per single vector}---quantifying the practical interference cost of parallel superposition versus sequential orthogonal carrier modulation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig5_shannon_modem.pdf}
+\caption{\textbf{Information-theoretic bandwidth ladder and coded cross-architecture channels} (Crow 2560-D $\to$ Pure Mamba-1 4096-D, zero anchor leaks). (A) Native uncoded transfer fails on multi-fact dispatches ($0\%$), raw digits 0--9 ($10\%$), and raw binary symbols ($50\%$), whereas orthogonal carrier modulation reaches $97.3\%$ data-bit accuracy (4-bit interleaved nibble + Hamming(7,4)) and $100.0\%$ lossless recovery ($84/84$ consecutive bits on both BGE and zero-embedder keyword decoders). (B) Character-level live Hamming(7,4) repair on \texttt{"MEET 42 @ 1984"} (12 codewords repaired, $4.46\% \to 2.68\%$ BER) and exact $84/84$ recovery of \texttt{"42@84!"}. (C) Parallel multi-bit superposition (Protocol C3) yields $0.66$ effective Shannon bits per vector at $m = 4$ ($73.4\%$ per-bit accuracy, $p = 1.13\times 10^{-4}$).}
+\label{fig:modem}
+\end{figure}
+
+\FloatBarrier
+\section{Event-Horizon Forensics and Cross-Species Collapse Readout}
+\label{sec:forensics}
+
+\begin{intuition}
+When you push an AI's steering knob way past its safe limit and its output turns into garbled nonsense, is its internal concept actually gone---or is the thought still sitting intact inside the model's hidden state while only its surface word-decoder broke? We ran a 6-step collapse sweep across three very different architectures and tested whether a healthy second species (Pure Mamba-1) could linearly translate and read out the collapsed hidden states of the other two.
+\end{intuition}
+
+\subsection{Six-Rung Collapse Curves: The Perplexity Illusion}
+
+Across 12 concrete concepts (chance $= 8.33\%$), we swept six steering multipliers from lucid steering (Rung~0) into deep breakdown (Rung~5) on \textbf{LFM2-8B-A1B} (Conv-MoE, $\alpha = 0.8\text{--}4.4$), \textbf{AFM-4.5B} ($\relusq$, $\alpha = 1.5\text{--}10.5$), and \textbf{Pure Mamba-1} ($\alpha = 1.2\text{--}5.8$). At every rung we measured: (1) surface median perplexity ratio, (2) BGE Top-1 accuracy on strictly \texttt{[MASK]}-redacted output text (all target concept stems scrubbed), and (3) same-brain ``ghost'' recovery---re-injecting the collapsed pre-steering hidden vector back into the same model at a safe lucid $\alpha$ (Table~\ref{tab:rungs}, Figure~\ref{fig:eh}A--C).
+
+\begin{table}[htbp]
+\centering
+\caption{Six-rung collapse sweep contrasting surface median perplexity (top line) against \texttt{[MASK]}-redacted text Top-1 / same-brain ghost Top-1 (bottom line; $n = 12$, chance $= 8.3\%$).}
+\label{tab:rungs}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Model} & \textbf{R0 (Lucid)} & \textbf{R1} & \textbf{R2} & \textbf{R3 (Mid)} & \textbf{R4} & \textbf{R5 (Deep)} \\
+\midrule
+LFM2-8B (Conv-MoE) & \makecell{$1.4\times$\\83\% / 83\%} & \makecell{$2.4\times$\\92\% / 83\%} & \makecell{$13.2\times$\\100\% / 83\%} & \makecell{$86.0\times$\\100\% / 58\%} & \makecell{$216.4\times$\\100\% / 17\%} & \makecell{$102.7\times$\\50\% / 17\%} \\
+\addlinespace[4pt]
+AFM-4.5B ($\relusq$) & \makecell{$4.1\times$\\83\% / 83\%} & \makecell{$11.1\times$\\83\% / 75\%} & \makecell{$8.6\times$\\58\% / 33\%} & \makecell{$5.0\times$\\17\% / 0\% (NS)} & \makecell{$2.6\times$\\25\% / 8\% (NS)} & \makecell{$2.1\times$\\25\% / 0\% (NS)} \\
+\addlinespace[4pt]
+Pure Mamba-1 (SSM) & \makecell{$2.0\times$\\100\% / 100\%} & \makecell{$4.0\times$\\100\% / 92\%} & \makecell{$5.9\times$\\100\% / 100\%} & \makecell{$5.9\times$\\92\% / 67\%} & \makecell{$7.6\times$\\67\% / 42\%} & \makecell{$3.4\times$\\50\% / 25\%} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+These phase curves expose a striking \textbf{Perplexity Illusion} in opposite directions:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{LFM2-8B (High-PPL Superficial Scrambling):} At Rung~3 ($86.0\times$ PPL) and Rung~4 ($216.4\times$ PPL, subword fusion), surface perplexity looks catastrophic, yet \texttt{[MASK]}-redacted text remains \textbf{$100.0\%$ decodable} ($12/12$, MRR $1.00$, $p = 1.12\times 10^{-13}$) and internal same-brain recovery remains strong through $86.0\times$ PPL ($58.3\%$, $7/12$ literal hits) before dropping sharply at Rung~4 ($16.7\%$, NS).
+  \item \textbf{AFM-4.5B (Low-PPL Geometric Erasure):} By Rungs~3--5, AFM's surface perplexity drops back to a deceptively calm $2.1\times\text{--}5.0\times$ (due to repetitive degenerate output), yet its internal concept representation is completely extinguished ($0/12$ same-brain ghost hits at R3 and R5, NS).
+\end{itemize}
+
+\subsection{Cross-Species Madness-Ghost Resurrection: Double Dissociation}
+
+To confirm that this divergence reflects genuine internal information survival rather than quirks of each model's own decoder, we fitted clean 299-anchor generation-time translators from LFM2-8B (2048-D) and AFM-4.5B (2560-D) into Pure Mamba-1 (4096-D) and injected their collapsed hidden states at R0 (Lucid), R3 (Mid-Collapse), and R5 (Deep Collapse) into Mamba at $\alpha = 1.25$ (Table~\ref{tab:ghosts}, Figure~\ref{fig:eh}D).
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-species readout of collapsed LFM2-8B and AFM-4.5B hidden states linearly translated into Pure Mamba-1 ($n = 12$; chance $= 8.3\%$).}
+\label{tab:ghosts}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llll}
+\toprule
+\textbf{Source $\to$ Pure Mamba-1} & \textbf{Lucid (R0)} & \textbf{Mid-Collapse (R3)} & \textbf{Deep Collapse (R5)} \\
+\midrule
+\makecell[l]{\textbf{LFM2-8B} (Conv-MoE)\\2048-D $\to$ 4096-D}
+  & \makecell[l]{7/12 (58.3\% T1, 83.3\% T3)\\$1.4\times$ PPL, $p = 1.52\times 10^{-5}$}
+  & \makecell[l]{\textbf{7/12 (58.3\% T1, 75.0\% T3)}\\$86.0\times$ PPL, Lit 5/12, $p = 1.52\times 10^{-5}$}
+  & \makecell[l]{\textbf{4/12 (33.3\% T1, 75.0\% T3)}\\$102.7\times$ PPL, Lit 1/12, $p = 0.0138$} \\
+\addlinespace[5pt]
+\makecell[l]{\textbf{AFM-4.5B} ($\relusq$)\\2560-D $\to$ 4096-D}
+  & \makecell[l]{10/12 (83.3\% T1, 91.7\% T3)\\$4.1\times$ PPL, Lit 6/12, $p = 9.11\times 10^{-10}$}
+  & \makecell[l]{3/12 (25.0\% T1, 41.7\% T3)\\$5.0\times$ PPL, Lit 1/12, $p = 0.072$ (NS)}
+  & \makecell[l]{2/12 (16.7\% T1, 25.0\% T3)\\$2.1\times$ PPL, Lit 0/12, $p = 0.264$ (NS)} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+The crossover constitutes a clean \textbf{cross-species double dissociation}:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Higher lucid baseline on AFM:} When lucid (R0), AFM-4.5B $\to$ Mamba ($83.3\%$ Top-1, $91.7\%$ Top-3) outperforms LFM2 $\to$ Mamba ($58.3\%$ Top-1), confirming that the AFM $\to$ Mamba linear bridge is well-calibrated.
+  \item \textbf{Complete reversal under collapse:} At R3 ($86.0\times$ PPL), Pure Mamba-1 recovers LFM2's collapsed hidden state with \textbf{zero Top-1 degradation} ($58.3\%$ Top-1, $5/12$ literal hits, MRR $0.718$ vs.\ $0.704$ lucid). At R5 ($102.7\times$ PPL), Mamba decodes LFM2's collapsed hidden state \textbf{more accurately than LFM2 decodes itself} ($33.3\%$ Top-1 / $75.0\%$ Top-3, $p = 0.0138$, vs.\ LFM2's own $16.7\%$, NS)---for example, resurrecting a fluent definition of \emph{``A submarine is a watercraft, or submersible, that is capable of independent operation underwater''} from LFM2's collapsed state. Conversely, AFM-4.5B's $\relusq$ collapse drops to statistical noise ($16.7\%$ Top-1, $0/12$ literal hits, NS), with 7 of 12 unrelated concepts (\emph{submarine}, \emph{violin}, \emph{volcano}, \emph{cactus}, \emph{origami}, \emph{compass}) all projecting onto the exact same dead \emph{``Bison''} attractor inside Mamba.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig6_event_horizon_ghosts.pdf}
+\caption{\textbf{Six-rung collapse forensics and cross-species hidden-state readout} ($n = 12$ concepts; chance $= 8.3\%$). (A--C) Surface median perplexity ratio (right log axis) versus \texttt{[MASK]}-redacted text accuracy and same-brain ghost recovery across LFM2-8B ($216.4\times$ PPL yet $100\%$ redacted decodability), AFM-4.5B ($2.1\times\text{--}5.0\times$ PPL yet $0\%$ internal recovery), and Pure Mamba-1 (gradual decay). (D) Cross-species double dissociation into Pure Mamba-1: Mamba recovers LFM2's $86\times$-collapsed state with zero Top-1 loss ($58.3\%$, $p = 1.52\times 10^{-5}$) and $75\%$ Top-3 at $102.7\times$ collapse, whereas AFM-4.5B drops from $83.3\%$ lucid to chance ($16.7\%$, NS).}
+\label{fig:eh}
+\end{figure}
+
+\FloatBarrier
+\section{Honest Scope Boundaries, Limitations, and Open Questions}
+\label{sec:limits}
+
+In keeping with the empirical mandate of this study---documenting what linear cross-architecture steering does, what it does not do, and where the evidence ends---we highlight six explicit limitations:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Calibration Requirement (Not Zero-Shot Alignment):} Every cross-architecture link requires a shared alignment set (minimum $N = 25\text{--}100$ native generation-time concept pairs) to estimate the linear map $W$. Our results do not demonstrate unsupervised or anchor-free alignment.
+  \item \textbf{Model Scale Ceiling (1B--8B Tier):} All seven evaluated checkpoints lie in the 1B--8B active/total open-weight regime. Whether the $k \approx 128$ saturation knee, the Two-Factor Receiver Law, and the 3-species multi-hop retention hold identically at 30B--400B parameter scale remains an open empirical question.
+  \item \textbf{Single-Layer Linear Maps Only:} We intentionally restricted translation to a single mid-late layer ($\approx 2/3$ depth) and a single linear matrix $B$. Multi-layer synchronization or lightweight nonlinear adapters might improve dense-Transformer reception or compositional blending, but were outside the scope of establishing the linear baseline.
+  \item \textbf{Native Symbolic \& Compositional Failure:} Uncoded single-vector steering fails at exact numbers, multi-fact dispatches, and simultaneous two-concept synthesis under greedy decoding. Lossless arbitrary-string transfer requires explicit carrier modulation (Protocol C2) rather than native single-vector compression, and sequential carrier transmission introduces latency proportional to payload length.
+  \item \textbf{Single-Concept Evaluation Footprint:} Most matrix and mechanism comparisons evaluate 20--25 concepts per arm with deterministic greedy decoding. While binomial $p$-values are extreme ($10^{-7}$ to $10^{-24}$) and corroborated by zero-embedder literal hits and negative controls, larger-scale benchmarks across broader semantic ontologies and multilingual prompts are warranted.
+  \item \textbf{Practical Safety and Governance Context:} While coded latent channels demonstrate an interesting physical-layer property of shared representation geometry, any multi-model latent interface raises transparency considerations if opaque vectors bypass human-readable text logs. In our framework, latent transfer is treated strictly as an inspectable scientific probe---never an unlogged operational channel.
+\end{enumerate}
+
+\FloatBarrier
+\section{Conclusion and Reproducibility Manifest}
+\label{sec:conclusion}
+
+Simple linear translation maps fitted on a few hundred native generation-time activations are sufficient to drive live, causal activation steering across incompatible open-weight language models differing in sequence-mixing paradigm, tokenizer, and hidden dimension ($2048 \leftrightarrow 2560 \leftrightarrow 4096$). Across seven architectures, receiver performance is governed by two separable architectural properties---zero-sink residual geometry (which enables semantic transfer even in pure softmax attention, as verified on OLMo-2-7B) and recurrent off-manifold denoising (which preserves fluency in Mamba-1 and Gated DeltaNet). The shared causal subspace is compact ($\approx 128$ dimensions, opening with as few as 25 aligned concepts), survives 3-species multi-hop propagation without intermediate text, generalizes under zero anchor leakage to fine-grained siblings, abstract concepts, and out-of-domain genres, and separates superficial decoder collapse (LFM2) from true geometric erasure (AFM-4.5B) via cross-species readout. Where native latent transfer fails---on arbitrary exact numbers and strings---standard Shannon carrier modulation and Hamming(7,4) error correction bridge the gap up to $100.0\%$ bit-exact recovery ($84/84$ consecutive bits verified with and without neural embedders).
+
+\subsection{Implications for Interpreting Opaque and Obfuscated Model States}
+
+Growing attention has turned to the possibility that capable AI systems may reason or coordinate through continuous latent states (``neuralese'') or produce surface reasoning that humans cannot interpret---including recent safety evaluations in which models switch into invented or illegible tokens to conceal their reasoning from human graders and text monitors. The present results offer a modest, mixed empirical perspective on these concerns. On one hand, uncoded cross-architecture latent vectors appear natively semantic and low-bandwidth rather than exact-symbolic (failing on multi-fact dispatches, raw digits, and uncoded binary symbols in Section~\ref{sec:modem}), suggesting that high-precision uncalibrated latent languages are not trivial to sustain without deliberate carrier modulation and error correction such as Protocol~C2.
+
+On the other hand, our cross-species collapse readout (Section~\ref{sec:forensics}) illustrates a testable monitoring hypothesis: when a model's surface output becomes unreadable, inspecting its intermediate layers rather than its surface tokens may still recover underlying semantic content. Because a model attempting to obscure its output tokens (for example, by emitting gibberish or an invented surface vocabulary) may still rely on shared mid-layer semantic geometry prior to surface token projection, projecting those intermediate activations linearly into a separate, trusted receiver architecture---particularly a zero-sink recurrent architecture calibrated on a few hundred shared concepts---could provide an orthogonal audit channel. We emphasize three clear boundaries on this idea: (1) our collapse experiments induced surface breakdown externally via steering rather than testing deliberate, adversarial obfuscation directly; (2) single-vector linear readout recovers semantic topics rather than exact step-by-step symbolic derivations; and (3) as demonstrated by AFM-4.5B's geometric erasure (Section~\ref{sec:forensics}), linear mid-layer readout fails whenever internal concept geometry is genuinely destroyed or, by extension, rotated outside the shared linear subspace. Testing whether cross-architecture linear interpreters can surface deliberate chain-of-thought obfuscation---and characterizing when adversarial models can evade them---remains an important open direction for mechanistic interpretability.
+
+\subsection{Archived Artifacts and Reproduction Scripts}
+
+All raw JSON summaries, full generation transcripts, and 300-DPI vector/raster figures underlying every table and chart in this paper are archived at \url{https://github.com/THiiiRD-v1/oneiros-rosetta}:
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Harness \& Core Benchmark Scripts:} \path{wake_loop_v5_4.py} (\textsc{Oneiros Loom} v5.6.7), \path{rosetta_v3_matrix.py}, \path{rosetta_r2_mechanisms.py}, \path{rosetta_r2_gauntlet_modem.py}, \path{rosetta_c2_hamming_fix.py}, and \path{plot_rosetta_paper.py}.
+  \item \textbf{Machine-Audited Data Files:} \path{rosetta_v3_summary.json} (and \path{.jsonl} transcripts), \path{rosetta_r2_mechanisms_summary.json} (and \path{.jsonl}), \path{rosetta_r2_gauntlet_modem_summary.json} (and transcripts), \path{rosetta_c2_hamming_fix_summary.json} (and transcripts), and \path{rosetta_stats_report.md}.
+  \item \textbf{Publication Figures (PNG / SVG / PDF):} \path{fig1_rosetta_matrix_domain_wall}, \path{fig2_universal_receiver_law}, \path{fig3_capacity_and_multihop}, \path{fig4_hard_gauntlet}, \path{fig5_shannon_modem}, and \path{fig6_event_horizon_ghosts}.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

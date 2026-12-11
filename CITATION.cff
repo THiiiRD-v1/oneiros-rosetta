@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this study, code, or archived transcripts, please cite it as below."
+title: "Project Rosetta: Linear Cross-Architecture Activation Steering, Receiver Sensitivity, Bandwidth Limits, and Coded Latent Channels"
+type: software
+authors:
+  - family-names: "Tufano"
+    given-names: "Joseph B."
+date-released: "2026-12-11"
+repository-code: "[https://github.com/THiiiRD-v1/oneiros-rosetta](https://github.com/THiiiRD-v1/oneiros-rosetta)"
+license: MIT
+references:
+  - type: article
+    title: "Centered Semantic-Radius Invariance and Architectural Failure Modes Under Activation Steering: A Cross-Paradigm Mechanistic Study Across 31 Language Models"
+    authors:
+      - family-names: "Tufano"
+        given-names: "Joseph B."
+    year: 2026
+    doi: "10.5281/zenodo.24988415"

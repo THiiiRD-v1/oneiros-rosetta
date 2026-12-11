@@ -1,0 +1,372 @@
+[
+  {
+    "path": ".gitignore",
+    "bytes": 70,
+    "sha256": "76ef8cadfff2816a7c00a570c804b7786b017990a48bd21304ec15b8d3c95665"
+  },
+  {
+    "path": "CITATION.cff",
+    "bytes": 809,
+    "sha256": "f2c5e5d95d225705092c1693a99c8d91cc95122548e01cfb47c12e238447f7fc"
+  },
+  {
+    "path": "LICENSE",
+    "bytes": 1073,
+    "sha256": "f0df0e89ad25bf3f65d21a67f5db0908b7035b892567fe17bed3f99e3487f5e9"
+  },
+  {
+    "path": "README.md",
+    "bytes": 2820,
+    "sha256": "faa30fde423a8ea9d8fc75a02b011d4afe52d1a082b928bf086b45eea02241dc"
+  },
+  {
+    "path": "data/rosetta_r2_gauntlet/fix_crow_modem.pt",
+    "bytes": 2040279,
+    "sha256": "3cb6df0af9c81143db1ed5535b2d9b0881595a35a84a50ef680c35eb2022ca7e"
+  },
+  {
+    "path": "data/rosetta_r2_gauntlet/fix_mamba_modem.pt",
+    "bytes": 23773,
+    "sha256": "148578e256308c34480d93864e529ed13f7d847f148f3a04f646660942a533ea"
+  },
+  {
+    "path": "data/rosetta_r2_gauntlet/phase1_crow_sender.pt",
+    "bytes": 6749743,
+    "sha256": "513066945a0f43a4b1925f916bcdc11c8381692846132fc0b7ef286a34a3de70"
+  },
+  {
+    "path": "data/rosetta_r2_gauntlet/phase4a_gauntlet.pt",
+    "bytes": 34083,
+    "sha256": "4fab2540a7639e00a093e3eb87023844e3863e8a6e92f0663ba2d3e52bca5736"
+  },
+  {
+    "path": "data/rosetta_r2_gauntlet/phase4b_modem.pt",
+    "bytes": 31825,
+    "sha256": "72cc503b5312b97affb890310e95697dd94df9252e46860c85bab536ee7a89a3"
+  },
+  {
+    "path": "data/rosetta_r2_gauntlet/phase4c_eh_ghost.pt",
+    "bytes": 52387,
+    "sha256": "ea984d4b071ff68c321b59e36bda1ccc6071ae799cedea295605231d0e6da6dd"
+  },
+  {
+    "path": "data/rosetta_r2_gauntlet/phase_eh_afm.pt",
+    "bytes": 5900363,
+    "sha256": "754bcb7b9b87184325ba43925b7a6833e2f9acd04f9bf97af4d9bc500b0b4507"
+  },
+  {
+    "path": "data/rosetta_r2_gauntlet/phase_eh_lfm2.pt",
+    "bytes": 4758353,
+    "sha256": "fcfc316299d40f5fd85675b7b0d048a186505cf3ee763c8de91bb55f181b784e"
+  },
+  {
+    "path": "data/rosetta_r2_gauntlet/rosetta_c2_hamming_fix_summary.json",
+    "bytes": 2671,
+    "sha256": "cac726286a999277b4ee6d5bded1d0019d8690d49679a404fdd61551c0f2d260"
+  },
+  {
+    "path": "data/rosetta_r2_gauntlet/rosetta_c2_hamming_fix_transcripts.json",
+    "bytes": 24532,
+    "sha256": "38f3cdaae51cab28cc508183fd9a4d5205ce8db586aa77698a1a20e1b8643cf7"
+  },
+  {
+    "path": "data/rosetta_r2_gauntlet/rosetta_r2_gauntlet_modem_summary.json",
+    "bytes": 21462,
+    "sha256": "848eb5c8a28a1c9c736149067beda0e910d7c35b86b462d2d57aaa29a5eb941b"
+  },
+  {
+    "path": "data/rosetta_r2_gauntlet/rosetta_r2_gauntlet_modem_transcripts.json",
+    "bytes": 43488,
+    "sha256": "d74bd0a967d4d44aeeb2f339a7bd332a7c1455fc4cafcedd4fb292e791241d2f"
+  },
+  {
+    "path": "data/rosetta_r2_mechanisms/r2_crow_cap_hop1.pt",
+    "bytes": 654563,
+    "sha256": "d4c39e26144d0ba8c4411d96d10409ff1266e8174866fee9212b606da90c71a8"
+  },
+  {
+    "path": "data/rosetta_r2_mechanisms/r2_extract_olmo2.pt",
+    "bytes": 44677603,
+    "sha256": "3310ab6602cffe2957c329add35ef2b527f653fc08ec03f93e6bcf9b6978406a"
+  },
+  {
+    "path": "data/rosetta_r2_mechanisms/r2_hermes_denoise.pt",
+    "bytes": 47977,
+    "sha256": "a9a19ff563eb21259c0878f64ac902aacbefe8bb502ceed76c65d17a606b74a9"
+  },
+  {
+    "path": "data/rosetta_r2_mechanisms/r2_mamba_cap_hop2.pt",
+    "bytes": 75177,
+    "sha256": "5f012facabd0bf303619ec9c21469f42135f8a98fb026b66149b3996ff1de6bb"
+  },
+  {
+    "path": "data/rosetta_r2_mechanisms/r2_olmoe_diag.pt",
+    "bytes": 26641,
+    "sha256": "debfa70930720bdf78b789d459062411ed99d0e208bb1d0743168db00da1e115"
+  },
+  {
+    "path": "data/rosetta_r2_mechanisms/r2_recv_olmo2.pt",
+    "bytes": 55441,
+    "sha256": "ef2daaaca26fa4a505a136d3ba64e9971494d9d31c09d034e544e7f63f523c08"
+  },
+  {
+    "path": "data/rosetta_r2_mechanisms/rosetta_r2_mechanisms_summary.json",
+    "bytes": 27915,
+    "sha256": "54c211f5a729eff77494d762e1b9f60620d6591a61806fb4f3d2b5db64928adb"
+  },
+  {
+    "path": "data/rosetta_r2_mechanisms/rosetta_r2_mechanisms_transcripts.jsonl",
+    "bytes": 56227,
+    "sha256": "605dccb9e9438d4292ed4819290467a012a80938aca2c595f4e8a93b904abdb1"
+  },
+  {
+    "path": "data/rosetta_v1/hermes_bundle.pt",
+    "bytes": 45841,
+    "sha256": "ac8343135ca18e88c49396982fbfd85e4c6b51cfbfe770b31fc8fa77e9d98660"
+  },
+  {
+    "path": "data/rosetta_v1/mamba_bundle.pt",
+    "bytes": 5442955,
+    "sha256": "f3d7f0fe3c031cbffb6db7c272792f9cf8bc64b39f31a79292645888db82af6b"
+  },
+  {
+    "path": "data/rosetta_v1/rosetta_summary.json",
+    "bytes": 7171,
+    "sha256": "393e1d00cbe7a9d18d9e988339b7927afe39f8eca14165dbd68c011caec2d6d6"
+  },
+  {
+    "path": "data/rosetta_v1/rosetta_transcripts.jsonl",
+    "bytes": 93191,
+    "sha256": "87c85fb05f79c805e68462e16abcbeea9c299bddc15d004a7a1462005ba1b7bf"
+  },
+  {
+    "path": "data/rosetta_v2/anchors_1500.json",
+    "bytes": 199791,
+    "sha256": "a4a8412990944253d1ce941cafb29414b32c3e6e52631deb13c205c3ff23a0be"
+  },
+  {
+    "path": "data/rosetta_v2/phase1_mamba.pt",
+    "bytes": 37870667,
+    "sha256": "65b4b35593af6a923e7238b5f2e58c904d5ab34da6492de5f72e8132ebfb79c2"
+  },
+  {
+    "path": "data/rosetta_v2/phase2_mad_afm.pt",
+    "bytes": 16727,
+    "sha256": "2eb8d747c64adf7161b4725aa6d0bd068cb5742882988c68fca424c717b8985d"
+  },
+  {
+    "path": "data/rosetta_v2/phase2_mad_lfm2.pt",
+    "bytes": 27549,
+    "sha256": "25144da9dd90249c1d8ddc8fb17cc32206a389bfa5dda27d2fed2e3f1f6dab73"
+  },
+  {
+    "path": "data/rosetta_v2/phase3_hermes.pt",
+    "bytes": 1526737,
+    "sha256": "6ed529f65634d81ea27bad06746edc8ac03c4bb8931c28bfd901f3f64813bc4e"
+  },
+  {
+    "path": "data/rosetta_v2/phase4_mamba_recv.pt",
+    "bytes": 54377,
+    "sha256": "fa6cb3c218b8e7560c8da9d50b99f0a560a8a65169cff90c633e9d95440e2d09"
+  },
+  {
+    "path": "data/rosetta_v2/rosetta_v2_summary.json",
+    "bytes": 14214,
+    "sha256": "66db11549cdb1a61120fbd2804532ff791ffd880ae99ca7b7e6c50182affbc89"
+  },
+  {
+    "path": "data/rosetta_v2/rosetta_v2_transcripts.jsonl",
+    "bytes": 182598,
+    "sha256": "c6155ec878257554d487391da15c6dc48874582903a48fb8f54c5c4896cc3aee"
+  },
+  {
+    "path": "data/rosetta_v3/anchors_1500.json",
+    "bytes": 199791,
+    "sha256": "a4a8412990944253d1ce941cafb29414b32c3e6e52631deb13c205c3ff23a0be"
+  },
+  {
+    "path": "data/rosetta_v3/rosetta_v3_summary.json",
+    "bytes": 49702,
+    "sha256": "2e9f49a6d041844b82038c2db7ff10beac2eb08ff868af509381550cf157ab81"
+  },
+  {
+    "path": "data/rosetta_v3/rosetta_v3_transcripts.jsonl",
+    "bytes": 168375,
+    "sha256": "5ec3c9c74607efa8cf777d70946eec5613281ef7caf000db574a5b3d6c7aa3d4"
+  },
+  {
+    "path": "data/rosetta_v3/stage1_extract_crow.pt",
+    "bytes": 27960757,
+    "sha256": "b77b4e3546337d960b6c4e0a21b65892e5776e66c2adb9cbe296992a01108e8e"
+  },
+  {
+    "path": "data/rosetta_v3/stage1_extract_hermes.pt",
+    "bytes": 44618689,
+    "sha256": "a35b0df2b87ad93901eb21803387bd73a8ebf02205ab7ce7e003447da67f679c"
+  },
+  {
+    "path": "data/rosetta_v3/stage1_extract_mamba.pt",
+    "bytes": 44743355,
+    "sha256": "31d7510f23268afae5b6ce3aebf60bd2740dd0fa8371906d0738c89f4604b0b8"
+  },
+  {
+    "path": "data/rosetta_v3/stage1_extract_olmoe.pt",
+    "bytes": 22378043,
+    "sha256": "eae8d813b590edb2de65578aeb6a60fdbf92dc930c4d36a1f99d9698f9fa3d4b"
+  },
+  {
+    "path": "data/rosetta_v3/stage2_rosetta_maps.pt",
+    "bytes": 18465973,
+    "sha256": "e0572be45c6d43681fe6cbb18e9db725a38ba61914a295676d283a9f51f97d7f"
+  },
+  {
+    "path": "data/rosetta_v3/stage3_recv_crow.pt",
+    "bytes": 76451,
+    "sha256": "5374d9abf9a2060495eab2cf0c03ac1f703336bc86bbe3924e7868a3a7bcfc2c"
+  },
+  {
+    "path": "data/rosetta_v3/stage3_recv_hermes.pt",
+    "bytes": 78959,
+    "sha256": "dbe9e5a03a874bed2b0d59e411f0075de1f14761b43aa50a3c814543f090cad2"
+  },
+  {
+    "path": "data/rosetta_v3/stage3_recv_mamba.pt",
+    "bytes": 70313,
+    "sha256": "da4e0e58c5f54c7f7156c07b527bea2e8a299e01d857c456c386494bc08805a6"
+  },
+  {
+    "path": "data/rosetta_v3/stage3_recv_olmoe.pt",
+    "bytes": 78633,
+    "sha256": "e8b9105414c679d987fc881ee4fede21e9c80d38bcea3d119787611a068f891b"
+  },
+  {
+    "path": "figures/fig1_rosetta_matrix_domain_wall.pdf",
+    "bytes": 78186,
+    "sha256": "4ef01e3902e6c37c4c6fcfd7465a5793c71b263b02ac5b65daa9e66a76b1fb4d"
+  },
+  {
+    "path": "figures/fig1_rosetta_matrix_domain_wall.png",
+    "bytes": 932661,
+    "sha256": "581c31e0c14e41686eb6abbe7afdc578600909bf4776282bd89cd3a112b212b1"
+  },
+  {
+    "path": "figures/fig1_rosetta_matrix_domain_wall.svg",
+    "bytes": 289126,
+    "sha256": "9e39ff45a4137818486d7228ea3b76723d1b33228c4031ef622b9ec931459f56"
+  },
+  {
+    "path": "figures/fig2_universal_receiver_law.pdf",
+    "bytes": 46674,
+    "sha256": "ca632badffbd6625a7514cf42a28bcf70c4046739222349df978f67c5ef350ed"
+  },
+  {
+    "path": "figures/fig2_universal_receiver_law.png",
+    "bytes": 603241,
+    "sha256": "9f5f3c074afe7467823cda2fb03786249d4d9c5351795414e7771c6967651ec4"
+  },
+  {
+    "path": "figures/fig2_universal_receiver_law.svg",
+    "bytes": 170768,
+    "sha256": "dff64b2ee01163bc5792c8d35e06d983cbd77887ccd560c8bd76c899bc509622"
+  },
+  {
+    "path": "figures/fig3_capacity_and_multihop.pdf",
+    "bytes": 48226,
+    "sha256": "f4ea3330911604af73c8907fedcb962f540d1f25ca9505fe2ec02530d803d606"
+  },
+  {
+    "path": "figures/fig3_capacity_and_multihop.png",
+    "bytes": 762310,
+    "sha256": "893a04a66272b611f9c0fbae557909a24f8dbaa84e40fb79aa341a92580363ec"
+  },
+  {
+    "path": "figures/fig3_capacity_and_multihop.svg",
+    "bytes": 166091,
+    "sha256": "f48740e32817672f6e302e86c6b5237c76949a93ac71a84c085b5621d50b6d4f"
+  },
+  {
+    "path": "figures/fig4_hard_gauntlet.pdf",
+    "bytes": 49447,
+    "sha256": "914653ebac871da555cf14316c869598ab243b940cf75bab25f159f415df014f"
+  },
+  {
+    "path": "figures/fig4_hard_gauntlet.png",
+    "bytes": 506732,
+    "sha256": "e67294ccec90b74baf77492038ea82bdecbac449c0fd80628138fd1be2fe8f6c"
+  },
+  {
+    "path": "figures/fig4_hard_gauntlet.svg",
+    "bytes": 157252,
+    "sha256": "467c8ff5799c4e50c62df6dcd24b89e646b64224b45a561902329cdd367fcdac"
+  },
+  {
+    "path": "figures/fig5_shannon_modem.pdf",
+    "bytes": 55922,
+    "sha256": "f89676d70ee5506bbae54ef36f2adfbc9c2775f66de12c21e62c28af23443eb6"
+  },
+  {
+    "path": "figures/fig5_shannon_modem.png",
+    "bytes": 730724,
+    "sha256": "dbc3844282f4abde854982aa9870745ac7cea825a81e775a59470950f71218a5"
+  },
+  {
+    "path": "figures/fig5_shannon_modem.svg",
+    "bytes": 227041,
+    "sha256": "4611a45d21c1cdbde759c1db49ad297f6eb9d8b666160c290a9ac2430c965876"
+  },
+  {
+    "path": "figures/fig6_event_horizon_ghosts.pdf",
+    "bytes": 49890,
+    "sha256": "4be0be0605d9a34ac6b219cb01df4ced5715e979fb4c0a3fea649a7a435e651d"
+  },
+  {
+    "path": "figures/fig6_event_horizon_ghosts.png",
+    "bytes": 1018962,
+    "sha256": "25124725bc21e655d4f88af8047d6b55fb56aa079c31a6626b336673a4f3a86c"
+  },
+  {
+    "path": "figures/fig6_event_horizon_ghosts.svg",
+    "bytes": 234295,
+    "sha256": "f652a8e55280ea949c4ae2a5979c5150ee14aaa1e34dd6903f61cdaa73f03432"
+  },
+  {
+    "path": "figures/rosetta_stats_report.md",
+    "bytes": 5150,
+    "sha256": "52e6549083f7dd6b01edcb5151786673903770eb5fde9dc4d04a5af0a2f746f7"
+  },
+  {
+    "path": "paper/paper.pdf",
+    "bytes": 818837,
+    "sha256": "358d97f7b865a3ff63b6f038bd295465a0ef0dff5a190e31955863aa20632bf1"
+  },
+  {
+    "path": "paper/paper.tex",
+    "bytes": 75895,
+    "sha256": "381420365fe9a62694700e5b7c4120f9ced544b40b5e8869b0f754681e5fdab3"
+  },
+  {
+    "path": "paper/references.bib",
+    "bytes": 3415,
+    "sha256": "02eb3c97c822c70e127afc6dbadd8b1fabc3ba2d6e6bbb35032bbab70bf39dc4"
+  },
+  {
+    "path": "scripts/plot_rosetta_paper.py",
+    "bytes": 32591,
+    "sha256": "c5c0f04bad9b25620a211a0a5baa3bab32d156eb3b06c36094b9466638687983"
+  },
+  {
+    "path": "scripts/rosetta_c2_hamming_fix.py",
+    "bytes": 19749,
+    "sha256": "1fcb73bca9b3751bf2b584a44391c2eecc2341b88290f844572e4c879f708453"
+  },
+  {
+    "path": "scripts/rosetta_r2_gauntlet_modem.py",
+    "bytes": 74020,
+    "sha256": "b6c4bb7f580ee82f1b2610ed6e1d56f5ad3162a52709cebe67bde23217662d21"
+  },
+  {
+    "path": "scripts/wake_loop_v5_4.py",
+    "bytes": 371279,
+    "sha256": "c6f190ff264bca18ae6705d4a13a5c8bea8acd709692fe279de5c862150a9b67"
+  }
+]

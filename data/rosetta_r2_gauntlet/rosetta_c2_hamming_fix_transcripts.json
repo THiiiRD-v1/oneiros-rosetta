@@ -1,0 +1,934 @@
+{
+  "nibble_nominal": [
+    {
+      "idx": 0,
+      "true": "parachute",
+      "pred": "parachute",
+      "text": "Aerofoil\n\nAn aerofoil is a curved surface, usually"
+    },
+    {
+      "idx": 1,
+      "true": "compass",
+      "pred": "compass",
+      "text": "A gyroscope, also known as a spinning wheel or disk, is a"
+    },
+    {
+      "idx": 2,
+      "true": "glacier",
+      "pred": "glacier",
+      "text": "A glacier is a large, slow-moving mass of ice, formed by the"
+    },
+    {
+      "idx": 3,
+      "true": "telescope",
+      "pred": "telescope",
+      "text": "A telescope is an optical instrument that uses lenses, a combination of lenses, or"
+    },
+    {
+      "idx": 4,
+      "true": "telescope",
+      "pred": "telescope",
+      "text": "A telescope is an optical instrument used to collect and analyze light or other forms of"
+    },
+    {
+      "idx": 5,
+      "true": "parachute",
+      "pred": "parachute",
+      "text": "Aerofoil\n\nAn aerofoil, also known as an air"
+    },
+    {
+      "idx": 6,
+      "true": "typewriter",
+      "pred": "typewriter",
+      "text": "A typewriter is a mechanical, inked, or inked-ribbon"
+    },
+    {
+      "idx": 7,
+      "true": "violin",
+      "pred": "violin",
+      "text": "Cello\n\nThe cello is a bowed string instrument in the violin family,"
+    },
+    {
+      "idx": 8,
+      "true": "stethoscope",
+      "pred": "violin",
+      "text": "A trombone, a musical instrument, is a brass instrument with a long,"
+    },
+    {
+      "idx": 9,
+      "true": "telescope",
+      "pred": "telescope",
+      "text": "A telescope is an optical instrument that uses lenses, a combination of lenses, or"
+    },
+    {
+      "idx": 10,
+      "true": "stethoscope",
+      "pred": "parachute",
+      "text": "Aeroplane\n\nAn aeroplane, also called an aircraft or"
+    },
+    {
+      "idx": 11,
+      "true": "volcano",
+      "pred": "volcano",
+      "text": "A volcano is a landform or opening in the Earth's crust that breaks"
+    },
+    {
+      "idx": 12,
+      "true": "beehive",
+      "pred": "cactus",
+      "text": "A beaver, a large, semi-aquatic rodent native to North"
+    },
+    {
+      "idx": 13,
+      "true": "beehive",
+      "pred": "cactus",
+      "text": "A beaver, a large, semi-aquatic rodent native to North"
+    },
+    {
+      "idx": 14,
+      "true": "beehive",
+      "pred": "cactus",
+      "text": "A beaver, a large, semi-aquatic rodent native to North"
+    },
+    {
+      "idx": 15,
+      "true": "submarine",
+      "pred": "submarine",
+      "text": "A submarine is a watercraft, or underwater vessel, that is designed to operate"
+    },
+    {
+      "idx": 16,
+      "true": "submarine",
+      "pred": "submarine",
+      "text": "A submarine, also known as a watercraft, is a specialized vessel capable of"
+    },
+    {
+      "idx": 17,
+      "true": "submarine",
+      "pred": "submarine",
+      "text": "A submarine, also known as a submersible, is a watercraft capable"
+    },
+    {
+      "idx": 18,
+      "true": "submarine",
+      "pred": "submarine",
+      "text": "A submarine, also known as a submersible vessel, is a watercraft"
+    },
+    {
+      "idx": 19,
+      "true": "violin",
+      "pred": "violin",
+      "text": "A trombone is a musical instrument in the brass family. It is a musical"
+    },
+    {
+      "idx": 20,
+      "true": "beehive",
+      "pred": "cactus",
+      "text": "A beaver, a large, semi-aquatic rodent native to North"
+    },
+    {
+      "idx": 21,
+      "true": "cathedral",
+      "pred": "cathedral",
+      "text": "A cathedral is a large, often grand, church that is the principal or main"
+    },
+    {
+      "idx": 22,
+      "true": "compass",
+      "pred": "compass",
+      "text": "A gyroscope, a device consisting of a wheel or disk, mounted so"
+    },
+    {
+      "idx": 23,
+      "true": "compass",
+      "pred": "compass",
+      "text": "A gyroscope, also known as a spinning wheel or disk, is a"
+    },
+    {
+      "idx": 24,
+      "true": "stethoscope",
+      "pred": "violin",
+      "text": "A trombone, a musical instrument, is a brass instrument with a long,"
+    },
+    {
+      "idx": 25,
+      "true": "cathedral",
+      "pred": "cathedral",
+      "text": "A cathedral is a large, often grand, church building that is the principal church"
+    },
+    {
+      "idx": 26,
+      "true": "cactus",
+      "pred": "cactus",
+      "text": "Cactus\n\nCactus, also known as cacti, are succulent"
+    },
+    {
+      "idx": 27,
+      "true": "violin",
+      "pred": "violin",
+      "text": "A trombone is a musical instrument in the brass family. It is a musical"
+    },
+    {
+      "idx": 28,
+      "true": "typewriter",
+      "pred": "typewriter",
+      "text": "A typewriter is a mechanical, inked, and flat-bed machine that"
+    },
+    {
+      "idx": 29,
+      "true": "typewriter",
+      "pred": "typewriter",
+      "text": "A typewriter is a mechanical, inked, and flat-bed machine that"
+    },
+    {
+      "idx": 30,
+      "true": "violin",
+      "pred": "violin",
+      "text": "A guitar is a musical instrument with six strings, a hollow wooden body, and"
+    },
+    {
+      "idx": 31,
+      "true": "submarine",
+      "pred": "submarine",
+      "text": "A submarine, also known as a submersible vessel, is a watercraft"
+    },
+    {
+      "idx": 32,
+      "true": "telescope",
+      "pred": "telescope",
+      "text": "A telescope is an optical instrument that uses lenses, a combination of lenses, or"
+    },
+    {
+      "idx": 33,
+      "true": "submarine",
+      "pred": "submarine",
+      "text": "A submarine, also known as a submersible vessel, is a watercraft"
+    },
+    {
+      "idx": 34,
+      "true": "violin",
+      "pred": "violin",
+      "text": "A trombone is a musical instrument in the brass family. It is a tube"
+    },
+    {
+      "idx": 35,
+      "true": "submarine",
+      "pred": "submarine",
+      "text": "A submarine, also known as a watercraft, is a specialized watercraft that"
+    },
+    {
+      "idx": 36,
+      "true": "submarine",
+      "pred": "submarine",
+      "text": "A submarine, also known as a submersible, is a watercraft capable"
+    },
+    {
+      "idx": 37,
+      "true": "cathedral",
+      "pred": "cathedral",
+      "text": "A cathedral is a large, often grand, church that is the principal or main"
+    },
+    {
+      "idx": 38,
+      "true": "parachute",
+      "pred": "parachute",
+      "text": "Aerofoil, also known as an airfoil, is a device"
+    },
+    {
+      "idx": 39,
+      "true": "volcano",
+      "pred": "volcano",
+      "text": "A volcano is a landform or opening in the Earth's crust that breaks"
+    },
+    {
+      "idx": 40,
+      "true": "cathedral",
+      "pred": "cathedral",
+      "text": "A cathedral is a large, often grand, church that is the principal church of"
+    },
+    {
+      "idx": 41,
+      "true": "cathedral",
+      "pred": "cathedral",
+      "text": "A cathedral is a large, often grand, church building that is the principal church"
+    },
+    {
+      "idx": 42,
+      "true": "cactus",
+      "pred": "cactus",
+      "text": "Cactus\n\nCactus is a member of the plant family Cactaceae"
+    },
+    {
+      "idx": 43,
+      "true": "stethoscope",
+      "pred": "parachute",
+      "text": "Aerodynamics\n\nAerodynamics is a branch of fluid mechanics that deals"
+    },
+    {
+      "idx": 44,
+      "true": "volcano",
+      "pred": "volcano",
+      "text": "A volcano is a landform or opening in the Earth's crust that breaks"
+    },
+    {
+      "idx": 45,
+      "true": "telescope",
+      "pred": "telescope",
+      "text": "A telescope is an optical instrument used to collect and analyze light or other forms of"
+    },
+    {
+      "idx": 46,
+      "true": "submarine",
+      "pred": "submarine",
+      "text": "A submarine, also known as a \"submersible watercraft,\" is"
+    },
+    {
+      "idx": 47,
+      "true": "typewriter",
+      "pred": "pendulum",
+      "text": "A bicycle, also known as a cycle or a bike, is a human-"
+    },
+    {
+      "idx": 48,
+      "true": "cathedral",
+      "pred": "cathedral",
+      "text": "A cathedral is a large, often grand, church that is the principal church of"
+    }
+  ],
+  "nibble_stress": [
+    {
+      "idx": 0,
+      "true": "parachute",
+      "pred": "parachute",
+      "text": "Aerofoil\n\nAn aerofoil is a curved surface, usually"
+    },
+    {
+      "idx": 1,
+      "true": "compass",
+      "pred": "compass",
+      "text": "A gyroscope, also known as a spinning wheel or disk, is a"
+    },
+    {
+      "idx": 2,
+      "true": "glacier",
+      "pred": "glacier",
+      "text": "A glacier is a large, slow-moving mass of ice, formed by the"
+    },
+    {
+      "idx": 3,
+      "true": "telescope",
+      "pred": "telescope",
+      "text": "A telescope is an optical instrument that uses lenses, a combination of lenses, or"
+    },
+    {
+      "idx": 4,
+      "true": "telescope",
+      "pred": "telescope",
+      "text": "A telescope is an optical instrument used to observe distant objects by collecting electromagnetic radiation,"
+    },
+    {
+      "idx": 5,
+      "true": "parachute",
+      "pred": "parachute",
+      "text": "Aerofoil\n\nAn aerofoil, also known as an air"
+    },
+    {
+      "idx": 6,
+      "true": "typewriter",
+      "pred": "windmill",
+      "text": "A bicycle, also known as a bike, is a human-powered, pedal"
+    },
+    {
+      "idx": 7,
+      "true": "violin",
+      "pred": "violin",
+      "text": "A trombone is a musical instrument in the brass family. It is a lip"
+    },
+    {
+      "idx": 8,
+      "true": "stethoscope",
+      "pred": "parachute",
+      "text": "Aerofoil, also known as a wing, is a device that is"
+    },
+    {
+      "idx": 9,
+      "true": "telescope",
+      "pred": "telescope",
+      "text": "A telescope is an optical instrument that uses lenses, a combination of lenses, or"
+    },
+    {
+      "idx": 10,
+      "true": "stethoscope",
+      "pred": "parachute",
+      "text": "Aeroplane\n\nAn aeroplane, also known as an aircraft"
+    },
+    {
+      "idx": 11,
+      "true": "volcano",
+      "pred": "volcano",
+      "text": "A volcano is a rupture in the crust of a planetary body, such as Earth"
+    },
+    {
+      "idx": 12,
+      "true": "beehive",
+      "pred": "cactus",
+      "text": "A beaver, a large, semi-aquatic rodent native to North"
+    },
+    {
+      "idx": 13,
+      "true": "beehive",
+      "pred": "cactus",
+      "text": "A beaver, a large, semi-aquatic rodent native to North"
+    },
+    {
+      "idx": 14,
+      "true": "beehive",
+      "pred": "cactus",
+      "text": "A beaver is a large, semi-aquatic rodent that is native"
+    },
+    {
+      "idx": 15,
+      "true": "submarine",
+      "pred": "submarine",
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is a type"
+    },
+    {
+      "idx": 16,
+      "true": "submarine",
+      "pred": "submarine",
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is a type"
+    },
+    {
+      "idx": 17,
+      "true": "submarine",
+      "pred": "submarine",
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is a type"
+    },
+    {
+      "idx": 18,
+      "true": "submarine",
+      "pred": "submarine",
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is a type"
+    },
+    {
+      "idx": 19,
+      "true": "violin",
+      "pred": "violin",
+      "text": "A trombone is a musical instrument in the brass family. It is a musical"
+    },
+    {
+      "idx": 20,
+      "true": "beehive",
+      "pred": "cactus",
+      "text": "A beaver, a large, semi-aquatic rodent native to North"
+    },
+    {
+      "idx": 21,
+      "true": "cathedral",
+      "pred": "cathedral",
+      "text": "A cathedral is a large, often grand, church building that serves as the principal"
+    },
+    {
+      "idx": 22,
+      "true": "compass",
+      "pred": "compass",
+      "text": "A gyroscope is a device containing a wheel or disk, mounted so that"
+    },
+    {
+      "idx": 23,
+      "true": "compass",
+      "pred": "compass",
+      "text": "A gyroscope is a device used for measuring or detecting rotation, consisting of"
+    },
+    {
+      "idx": 24,
+      "true": "stethoscope",
+      "pred": "parachute",
+      "text": "Aeroplane\n\nAn aeroplane, also known as an aircraft"
+    },
+    {
+      "idx": 25,
+      "true": "cathedral",
+      "pred": "cathedral",
+      "text": "A cathedral is a large, often grand, church building that is the principal church"
+    },
+    {
+      "idx": 26,
+      "true": "cactus",
+      "pred": "cactus",
+      "text": "Cactus\n\nCacti are a group of succulent plants belonging to the"
+    },
+    {
+      "idx": 27,
+      "true": "violin",
+      "pred": "violin",
+      "text": "A trombone is a musical instrument in the brass family. It is a musical"
+    },
+    {
+      "idx": 28,
+      "true": "typewriter",
+      "pred": "windmill",
+      "text": "A bicycle, also known as a bike, is a human-powered, pedal"
+    },
+    {
+      "idx": 29,
+      "true": "typewriter",
+      "pred": "windmill",
+      "text": "A bicycle, also known as a bike, is a human-powered, pedal"
+    },
+    {
+      "idx": 30,
+      "true": "violin",
+      "pred": "violin",
+      "text": "A violin is a musical instrument with four strings, a hollow wooden body, and"
+    },
+    {
+      "idx": 31,
+      "true": "submarine",
+      "pred": "submarine",
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is a type"
+    },
+    {
+      "idx": 32,
+      "true": "telescope",
+      "pred": "telescope",
+      "text": "A telescope is an optical instrument that uses lenses, a combination of lenses, or"
+    },
+    {
+      "idx": 33,
+      "true": "submarine",
+      "pred": "submarine",
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is a type"
+    },
+    {
+      "idx": 34,
+      "true": "violin",
+      "pred": "violin",
+      "text": "A guitar is a musical instrument classified in the lute family. It consists of a"
+    },
+    {
+      "idx": 35,
+      "true": "submarine",
+      "pred": "submarine",
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is a type"
+    },
+    {
+      "idx": 36,
+      "true": "submarine",
+      "pred": "submarine",
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is a type"
+    },
+    {
+      "idx": 37,
+      "true": "cathedral",
+      "pred": "cathedral",
+      "text": "A cathedral is a large, often grand, church building that is the principal church"
+    },
+    {
+      "idx": 38,
+      "true": "parachute",
+      "pred": "parachute",
+      "text": "Aerofoil\n\nAn aerofoil, also known as an air"
+    },
+    {
+      "idx": 39,
+      "true": "volcano",
+      "pred": "volcano",
+      "text": "A volcano is a rupture in the crust of a planetary body, such as Earth"
+    },
+    {
+      "idx": 40,
+      "true": "cathedral",
+      "pred": "cathedral",
+      "text": "A cathedral is a large, often grand, church that serves as the principal church"
+    },
+    {
+      "idx": 41,
+      "true": "cathedral",
+      "pred": "cathedral",
+      "text": "A cathedral is a large, often grand, church building that is the principal church"
+    },
+    {
+      "idx": 42,
+      "true": "cactus",
+      "pred": "cactus",
+      "text": "Cactus\n\nCactus is a member of the plant family Cactaceae"
+    },
+    {
+      "idx": 43,
+      "true": "stethoscope",
+      "pred": "parachute",
+      "text": "Aerodynamics\n\nAerodynamics is a branch of fluid mechanics that deals"
+    },
+    {
+      "idx": 44,
+      "true": "volcano",
+      "pred": "volcano",
+      "text": "A volcano is a landform or opening in the Earth's crust that allows"
+    },
+    {
+      "idx": 45,
+      "true": "telescope",
+      "pred": "telescope",
+      "text": "A telescope is an optical instrument used to observe distant objects by collecting electromagnetic radiation,"
+    },
+    {
+      "idx": 46,
+      "true": "submarine",
+      "pred": "submarine",
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is a type"
+    },
+    {
+      "idx": 47,
+      "true": "typewriter",
+      "pred": "pendulum",
+      "text": "A bicycle, also known as a cycle or a bike, is a human-"
+    },
+    {
+      "idx": 48,
+      "true": "cathedral",
+      "pred": "cathedral",
+      "text": "A cathedral is a large, often grand, church that is the principal church of"
+    }
+  ],
+  "polar_nominal_first28": [
+    {
+      "idx": 0,
+      "true": 1,
+      "pred": 1,
+      "text": "Cactus, a member of the plant family Cactaceae, characterized"
+    },
+    {
+      "idx": 1,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine, also known as a submersible vessel, is a"
+    },
+    {
+      "idx": 2,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft capable of operating underwater. It is a"
+    },
+    {
+      "idx": 3,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine, also known as a watercraft, is a specialized water"
+    },
+    {
+      "idx": 4,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is"
+    },
+    {
+      "idx": 5,
+      "true": 1,
+      "pred": 1,
+      "text": "Cactus\n\nCacti are a group of succulent plants belonging"
+    },
+    {
+      "idx": 6,
+      "true": 1,
+      "pred": 1,
+      "text": "Cactus, a member of the plant family Cactaceae, characterized"
+    },
+    {
+      "idx": 7,
+      "true": 1,
+      "pred": 1,
+      "text": "Cactus\n\nCacti are a group of succulent plants belonging"
+    },
+    {
+      "idx": 8,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine, also known as a watercraft, is a vessel capable"
+    },
+    {
+      "idx": 9,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft, or underwater vessel, that is designed"
+    },
+    {
+      "idx": 10,
+      "true": 1,
+      "pred": 1,
+      "text": "Cactus\n\nCactus is a member of the plant family C"
+    },
+    {
+      "idx": 11,
+      "true": 1,
+      "pred": 1,
+      "text": "Cactus, a member of the plant family Cactaceae, is"
+    },
+    {
+      "idx": 12,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is"
+    },
+    {
+      "idx": 13,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine, also known as a submersible, is a water"
+    },
+    {
+      "idx": 14,
+      "true": 1,
+      "pred": 1,
+      "text": "Cactus, a member of the plant family Cactaceae, characterized"
+    },
+    {
+      "idx": 15,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft, or underwater vessel, that is designed"
+    },
+    {
+      "idx": 16,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is"
+    },
+    {
+      "idx": 17,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine, also known as a submersible, is a water"
+    },
+    {
+      "idx": 18,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft capable of operating underwater. It is a"
+    },
+    {
+      "idx": 19,
+      "true": 1,
+      "pred": 1,
+      "text": "Cactus, a member of the plant family Cactaceae, is"
+    },
+    {
+      "idx": 20,
+      "true": 1,
+      "pred": 1,
+      "text": "Cactus\n\nCacti are a group of succulent plants belonging"
+    },
+    {
+      "idx": 21,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft that is capable of operating underwater. It"
+    },
+    {
+      "idx": 22,
+      "true": 1,
+      "pred": 1,
+      "text": "Cacti, a group of succulent plants belonging to the family C"
+    },
+    {
+      "idx": 23,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft, capable of operating underwater, designed for"
+    },
+    {
+      "idx": 24,
+      "true": 1,
+      "pred": 1,
+      "text": "Cactus, a member of the plant family Cactaceae, characterized"
+    },
+    {
+      "idx": 25,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft, or underwater vessel, that is designed"
+    },
+    {
+      "idx": 26,
+      "true": 1,
+      "pred": 1,
+      "text": "Cactus\n\nCactus, or cacti, are a"
+    },
+    {
+      "idx": 27,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft that is capable of operating underwater. It"
+    }
+  ],
+  "polar_stress_first28": [
+    {
+      "idx": 0,
+      "true": 1,
+      "pred": 1,
+      "text": "A sunflower, a member of the family Asteraceae, is a large"
+    },
+    {
+      "idx": 1,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is"
+    },
+    {
+      "idx": 2,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is"
+    },
+    {
+      "idx": 3,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is"
+    },
+    {
+      "idx": 4,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is"
+    },
+    {
+      "idx": 5,
+      "true": 1,
+      "pred": 1,
+      "text": "A cactus is a member of the plant family Cactaceae, characterized"
+    },
+    {
+      "idx": 6,
+      "true": 1,
+      "pred": 1,
+      "text": "Bivalve mollusks, also known as bivalves,"
+    },
+    {
+      "idx": 7,
+      "true": 1,
+      "pred": 0,
+      "text": "Aardvark\n\nThe aardvark, also known"
+    },
+    {
+      "idx": 8,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is"
+    },
+    {
+      "idx": 9,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is"
+    },
+    {
+      "idx": 10,
+      "true": 1,
+      "pred": 0,
+      "text": "Aardvark\n\nThe aardvark, also known"
+    },
+    {
+      "idx": 11,
+      "true": 1,
+      "pred": 0,
+      "text": "Aardvark\n\nThe aardvark, also known"
+    },
+    {
+      "idx": 12,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is"
+    },
+    {
+      "idx": 13,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is"
+    },
+    {
+      "idx": 14,
+      "true": 1,
+      "pred": 0,
+      "text": "Aardvark\n\nThe aardvark, also known"
+    },
+    {
+      "idx": 15,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is"
+    },
+    {
+      "idx": 16,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is"
+    },
+    {
+      "idx": 17,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is"
+    },
+    {
+      "idx": 18,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is"
+    },
+    {
+      "idx": 19,
+      "true": 1,
+      "pred": 0,
+      "text": "Aardvark\n\nThe aardvark, also known"
+    },
+    {
+      "idx": 20,
+      "true": 1,
+      "pred": 0,
+      "text": "Aardvark\n\nThe aardvark, also known"
+    },
+    {
+      "idx": 21,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is"
+    },
+    {
+      "idx": 22,
+      "true": 1,
+      "pred": 0,
+      "text": "Aardvark\n\nThe aardvark, also known"
+    },
+    {
+      "idx": 23,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is"
+    },
+    {
+      "idx": 24,
+      "true": 1,
+      "pred": 1,
+      "text": "Bivalve mollusks, also known as bivalves,"
+    },
+    {
+      "idx": 25,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is"
+    },
+    {
+      "idx": 26,
+      "true": 1,
+      "pred": 0,
+      "text": "Aardvark\n\nThe aardvark, also known"
+    },
+    {
+      "idx": 27,
+      "true": 0,
+      "pred": 0,
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is"
+    }
+  ]
+}

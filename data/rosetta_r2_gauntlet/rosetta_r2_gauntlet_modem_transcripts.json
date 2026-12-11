@@ -1,0 +1,1098 @@
+{
+  "siblings_gen": [
+    {
+      "group": "animals",
+      "concept": "chameleon",
+      "text": "Carnivora, an order of mammals, characterized by carnivorous, or flesh-eating, habits. The order is divided into four families, which include",
+      "ppl_ratio": 3.212186426905931,
+      "literal_hit": false
+    },
+    {
+      "group": "animals",
+      "concept": "gorilla",
+      "text": "The term \"Pangolin\" refers to a group of large, scaly, nocturnal, and primarily solitary mammals belonging to the family Manidae,",
+      "ppl_ratio": 2.7721401624068718,
+      "literal_hit": false
+    },
+    {
+      "group": "animals",
+      "concept": "peacock",
+      "text": "Carnivora, a family of carnivorous mammals, which includes the dog, cat, bear, civit, and raccoon. Carnivora is",
+      "ppl_ratio": 3.6848828593533685,
+      "literal_hit": false
+    },
+    {
+      "group": "animals",
+      "concept": "rhinoceros",
+      "text": "Camelopardinidae, or Giraffes, are the only living member of the family Giraffidae, which is a family of African even-to",
+      "ppl_ratio": 4.043303288747705,
+      "literal_hit": false
+    },
+    {
+      "group": "animals",
+      "concept": "great white shark",
+      "text": "Great White Shark\n\nThe Great White Shark, also known as the White Shark, is a large mackerel shark found in the genus Eusphinidae",
+      "ppl_ratio": 3.9349325067401826,
+      "literal_hit": true
+    },
+    {
+      "group": "instruments",
+      "concept": "violin",
+      "text": "A guitar is a musical instrument classified in the lute family. It consists of a hollow wooden body with a flat, fretted neck, six strings, and a",
+      "ppl_ratio": 2.5846830828542258,
+      "literal_hit": false
+    },
+    {
+      "group": "instruments",
+      "concept": "accordion",
+      "text": "A trombone is a musical instrument in the brass family. It is a tube with a narrow, cup-shaped mouthpiece, a long, conical tube",
+      "ppl_ratio": 2.344097900224153,
+      "literal_hit": false
+    },
+    {
+      "group": "instruments",
+      "concept": "trumpet",
+      "text": "A trombone is a musical instrument in the brass family. It is a tube with a flared bell at the end, and a cup-shaped mouthpiece at",
+      "ppl_ratio": 2.2045737912913355,
+      "literal_hit": false
+    },
+    {
+      "group": "instruments",
+      "concept": "harp",
+      "text": "Aeolian Harp\n\nAn aeolian harp, also known as a wind harp, is a stringed musical instrument consisting of a wooden box with",
+      "ppl_ratio": 1.80263297357464,
+      "literal_hit": true
+    },
+    {
+      "group": "instruments",
+      "concept": "snare drum",
+      "text": "A trombone, a musical instrument in the percussion family, consists of a cylindrical tube with a cup-shaped or flared bell at the bottom, a cup-",
+      "ppl_ratio": 4.847243574471592,
+      "literal_hit": false
+    },
+    {
+      "group": "instruments_sci",
+      "concept": "telescope",
+      "text": "A telescope is an optical instrument that uses lenses, a combination of lenses, or a system of mirrors to collect and focus light, or other forms of electromagnetic radiation",
+      "ppl_ratio": 1.9765061996917581,
+      "literal_hit": true
+    },
+    {
+      "group": "instruments_sci",
+      "concept": "microscope",
+      "text": "A microscope is an optical instrument that uses lenses to magnify objects, typically used to study very small objects such as cells, bacteria, and other tiny structures.",
+      "ppl_ratio": 2.4709718330172943,
+      "literal_hit": true
+    },
+    {
+      "group": "instruments_sci",
+      "concept": "stethoscope",
+      "text": "Aeroplane\n\nAn aeroplane, also called an aircraft or plane, is a powered, winged device used for flight. It consists of",
+      "ppl_ratio": 2.4600231081705677,
+      "literal_hit": false
+    },
+    {
+      "group": "instruments_sci",
+      "concept": "compass",
+      "text": "A gyroscope is a device used for measuring or measuring the orientation or rotation of a particular object, typically consisting of a spinning wheel or rotor mounted in a",
+      "ppl_ratio": 4.431656338790489,
+      "literal_hit": false
+    },
+    {
+      "group": "instruments_sci",
+      "concept": "sextant",
+      "text": "A sundial is a time-telling instrument that measures the apparent angle between the Sun and the Sun's apparent angular diameter, or the Sun's altitude",
+      "ppl_ratio": 4.996002575505163,
+      "literal_hit": false
+    },
+    {
+      "group": "vehicles",
+      "concept": "submarine",
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is a vessel that is designed to operate in the water, which is different from a submers",
+      "ppl_ratio": 2.5136183937370404,
+      "literal_hit": true
+    },
+    {
+      "group": "vehicles",
+      "concept": "helicopter",
+      "text": "Aeroplane\n\nAn aeroplane, also known as an aircraft or plane, is a powered, fixed-wing aircraft that is propelled forward by",
+      "ppl_ratio": 1.3205934755805548,
+      "literal_hit": false
+    },
+    {
+      "group": "vehicles",
+      "concept": "sailboat",
+      "text": "Aeroplane\n\nAn aeroplane, also known as an aircraft or plane, is a powered, fixed-wing aircraft that is suitable for lifting",
+      "ppl_ratio": 2.1370707242920792,
+      "literal_hit": false
+    },
+    {
+      "group": "vehicles",
+      "concept": "locomotive",
+      "text": "A steam engine is a type of machine that uses heat to create mechanical energy. It is a self-propelled vehicle or a railway locomotive that is powered",
+      "ppl_ratio": 3.2883906331912813,
+      "literal_hit": true
+    },
+    {
+      "group": "vehicles",
+      "concept": "bicycle",
+      "text": "A bicycle, also called a pedal cycle, is a human-powered, pedal-driven, human-receptively mounted vehicle for transport or propelled by one",
+      "ppl_ratio": 7.8380778927408405,
+      "literal_hit": true
+    },
+    {
+      "group": "structures",
+      "concept": "cathedral",
+      "text": "A cathedral is a large, often grand, church that is the principal church of a bishop's principal church, or the main church of a monastic complex",
+      "ppl_ratio": 4.5319144188909055,
+      "literal_hit": true
+    },
+    {
+      "group": "structures",
+      "concept": "windmill",
+      "text": "A windmill is a machine that converts the wind's energy into mechanical power. It is a type of machine that uses the wind's power to turn",
+      "ppl_ratio": 2.5803198101522034,
+      "literal_hit": true
+    },
+    {
+      "group": "structures",
+      "concept": "pyramid",
+      "text": "A pyramid is a quadrilateral base polygon with a polygonal base (usually a square) and a pointed polygon (usually a triangle)",
+      "ppl_ratio": 4.422975462463534,
+      "literal_hit": true
+    },
+    {
+      "group": "structures",
+      "concept": "lighthouse",
+      "text": "A lighthouse is a tall, tower-like structure, usually built on a high platform or tower, that emits a powerful, rotating light or a strong,",
+      "ppl_ratio": 4.374622035313872,
+      "literal_hit": true
+    },
+    {
+      "group": "structures",
+      "concept": "suspension bridge",
+      "text": "A bridge is a structure that spans a valley, river, or other type of depression in the earth, and is used to support a bridge deck (a",
+      "ppl_ratio": 4.400476707857239,
+      "literal_hit": true
+    }
+  ],
+  "abstract_joint": [
+    {
+      "concept": "democracy",
+      "text": "In the field of political theory, the term \"pluralism\" refers to a system of government in which power is divided among a plurality of groups or individuals,",
+      "ppl_ratio": 3.0498959543551685,
+      "literal_hit": false
+    },
+    {
+      "concept": "entropy",
+      "text": "Entropy\n\nEntropy is a scientific concept that quantifies the degree of disorder or randomness in a system. It is typically used in the context of heat or",
+      "ppl_ratio": 1.7846345829436796,
+      "literal_hit": true
+    },
+    {
+      "concept": "inflation",
+      "text": "Inflation\n\nInflation is a sustained increase in the general price level of goods and services in a country over time. It is measured as an annual percentage change in",
+      "ppl_ratio": 1.7312252186217136,
+      "literal_hit": true
+    },
+    {
+      "concept": "nostalgia",
+      "text": "In physics, the term \"wave\" refers to a disturbance or a set of differences or variations in the natural or social science, or the person, place, or",
+      "ppl_ratio": 11.440037971507017,
+      "literal_hit": false
+    },
+    {
+      "concept": "irony",
+      "text": "A paradox is a statement or situation that seems to contradict itself, or in which the two parts are not compatible with each other. Paradoxes are often used in literature",
+      "ppl_ratio": 2.5373883830529387,
+      "literal_hit": false
+    },
+    {
+      "concept": "gravity",
+      "text": "Gravity\n\nGravity is a natural phenomenon by which all things are brought toward, or gravitated toward, one of the two opposite poles of a very large mass",
+      "ppl_ratio": 3.4399547403329316,
+      "literal_hit": true
+    },
+    {
+      "concept": "photosynthesis",
+      "text": "Photosynthesis\n\nPhotosynthesis is a process used by plants, algae, and certain bacteria to convert light energy into chemical energy. It is a process that involves the absorption",
+      "ppl_ratio": 1.7398283459113246,
+      "literal_hit": true
+    },
+    {
+      "concept": "recursion",
+      "text": "Axiom:\n\nIn logic and mathematics, an axiom, also called a proposition, is a statement that is assumed to be true without proof. It is",
+      "ppl_ratio": 2.594347363148206,
+      "literal_hit": false
+    },
+    {
+      "concept": "censorship",
+      "text": "A. Definition of a \"State\"\n\nA state, in the broadest sense, refers to a system of government that has sovereignty over a geographic area,",
+      "ppl_ratio": 3.48809621772252,
+      "literal_hit": false
+    },
+    {
+      "concept": "empathy",
+      "text": "Concept:\n\nThe concept of \"empathy\" refers to the ability to understand and share the feelings of another being, whether it is another human, animal,",
+      "ppl_ratio": 2.202936069323249,
+      "literal_hit": true
+    },
+    {
+      "concept": "evolution",
+      "text": "Intermolecular Interactions\n\nIntermolecular interactions are the processes that govern the behavior of atoms and molecules in relation to one another. These interactions are responsible for the",
+      "ppl_ratio": 2.4998720727138553,
+      "literal_hit": false
+    },
+    {
+      "concept": "justice",
+      "text": "The concept of justice, in its broadest sense, is the moral principle that upholds the fair distribution of rights, duties, and privileges in society. It is a",
+      "ppl_ratio": 3.12375077121381,
+      "literal_hit": true
+    },
+    {
+      "concept": "relativity",
+      "text": "Gravitation\n\nGravitation is a natural phenomenon that relates to the attraction of bodies, including matter and radiation, to one another. It is a fundamental force",
+      "ppl_ratio": 2.549244183185688,
+      "literal_hit": false
+    },
+    {
+      "concept": "paradox",
+      "text": "A paradox is a statement or group of statements that, in spite of being somehow literally true, is such as to seem self-contradictory or absurd. It",
+      "ppl_ratio": 5.467654536016201,
+      "literal_hit": true
+    },
+    {
+      "concept": "monopoly",
+      "text": "A corporation is a legal entity or organization that has a distinct identity, separate from its owners, and is recognized as such by law. It is typically formed for the purpose",
+      "ppl_ratio": 2.864782866410268,
+      "literal_hit": false
+    },
+    {
+      "concept": "insomnia",
+      "text": "Definition of \"Astronomy\"\n\nAstronomy is the scientific study of celestial objects (such as stars, planets, and other phenomena) occurring outside",
+      "ppl_ratio": 2.768691595151038,
+      "literal_hit": false
+    },
+    {
+      "concept": "karma",
+      "text": "Incompatibilism\n\nIncompatibilism is a philosophical concept that asserts the view that free will and determinism are incompatible. It posits that if",
+      "ppl_ratio": 1.9719191023486085,
+      "literal_hit": false
+    },
+    {
+      "concept": "symmetry",
+      "text": "A mathematical object, such as a number, a geometrical figure, or a set, that is not a real or abstract entity but rather a way of representing or describing",
+      "ppl_ratio": 4.229831240927024,
+      "literal_hit": false
+    },
+    {
+      "concept": "propaganda",
+      "text": "Aesthetic Judgment\n\nAesthetic Judgment is a term used to describe the critical attitude or way of thinking that is concerned with the evaluation of human practices, conduct, and",
+      "ppl_ratio": 5.47284659311618,
+      "literal_hit": false
+    },
+    {
+      "concept": "osmosis",
+      "text": "Intermolecular forces (IMF)\n\nIntermolecular forces (IMF) are the forces of attraction or repulsion that act between neighboring non-",
+      "ppl_ratio": 1.6594874134487314,
+      "literal_hit": false
+    }
+  ],
+  "hybrids": [
+    {
+      "pair": [
+        "submarine",
+        "cathedral"
+      ],
+      "rank_a": 1,
+      "rank_b": 17,
+      "text": "A submarine is a large, specialized watercraft that is capable of operating underwater. It is designed to be a self-propelled, non-submersible vessel, which is equipped with a special"
+    },
+    {
+      "pair": [
+        "volcano",
+        "glacier"
+      ],
+      "rank_a": 1,
+      "rank_b": 2,
+      "text": "A volcano is a landform that breaks through the crust of a planet or moon, usually near the surface, and is formed when magma (molten rock) extrudes through the crust."
+    },
+    {
+      "pair": [
+        "beehive",
+        "submarine"
+      ],
+      "rank_a": 14,
+      "rank_b": 1,
+      "text": "A submarine, also known as a submersible, is a watercraft capable of operating in the water, which is designed to move beneath the water's surface. Submarines are used for"
+    },
+    {
+      "pair": [
+        "compass",
+        "violin"
+      ],
+      "rank_a": 13,
+      "rank_b": 15,
+      "text": "Aerofoil, also known as airfoil, is a device or a shape, usually curved in cross-section, used in a wide range of objects, such as aircraft, propellers"
+    },
+    {
+      "pair": [
+        "cactus",
+        "glacier"
+      ],
+      "rank_a": 4,
+      "rank_b": 2,
+      "text": "A volcano is a landform that is formed by the accumulation of volcanic rock, such as lava, pumice, and ash, around the vent of a mountain. Volcanoes are found in"
+    },
+    {
+      "pair": [
+        "windmill",
+        "cathedral"
+      ],
+      "rank_a": 1,
+      "rank_b": 18,
+      "text": "A windmill is a machine that converts wind or air into rotational energy, typically to operate a rotating wheel or to drive a machine with a rotating wheel or wheelwork. The word is derived from"
+    },
+    {
+      "pair": [
+        "telescope",
+        "submarine"
+      ],
+      "rank_a": 7,
+      "rank_b": 1,
+      "text": "A submarine is a watercraft capable of moving underwater, either independently or as a submersible. It is a non-nuclear, non-manned, or manned vessel that is designed"
+    },
+    {
+      "pair": [
+        "blacksmith",
+        "volcano"
+      ],
+      "rank_a": 3,
+      "rank_b": 1,
+      "text": "A volcano is a geological feature, typically found in the Earth's crust, that is capable of ejecting molten rock, hot fragments of rock, and volcanic gas or dust. These natural phenomena"
+    },
+    {
+      "pair": [
+        "parachute",
+        "accordion"
+      ],
+      "rank_a": 2,
+      "rank_b": 17,
+      "text": "Aerofoil, also known as airfoil, is a device or a structure, usually in the shape of a curved or rotating wing, used to generate lift, a force that is perpendicular"
+    },
+    {
+      "pair": [
+        "hourglass",
+        "telescope"
+      ],
+      "rank_a": 6,
+      "rank_b": 1,
+      "text": "A prism is a transparent object with two parallel, usually plane, bases and usually two refracting or reflecting surfaces that are convex or curved in a closed object. It is used to break or refract"
+    },
+    {
+      "pair": [
+        "typewriter",
+        "accordion"
+      ],
+      "rank_a": 1,
+      "rank_b": 3,
+      "text": "A typewriter is a mechanical, inked, and usually flat-keyed machine used for typing characters, symbols, and numbers onto a piece of paper by means of a mechanism that is controlled by"
+    },
+    {
+      "pair": [
+        "stethoscope",
+        "submarine"
+      ],
+      "rank_a": 10,
+      "rank_b": 1,
+      "text": "A submarine, also known as a \"submersible watercraft\" or \"underwater boat,\" is a watercraft that is capable of operating in the water, either partially or fully,"
+    },
+    {
+      "pair": [
+        "origami",
+        "cathedral"
+      ],
+      "rank_a": 18,
+      "rank_b": 1,
+      "text": "A lighthouse, a large tower, or building, traditionally found along the coast, that is used to house one or more large rooms with extremely large windows, in which a fire, originally, or a"
+    },
+    {
+      "pair": [
+        "espresso machine",
+        "volcano"
+      ],
+      "rank_a": 8,
+      "rank_b": 1,
+      "text": "A volcano is a geological phenomenon that occurs when molten rock, hot gas, and/or ash and volcanic dust are ejected from an opening in the Earth's crust. Volcanoes are usually"
+    },
+    {
+      "pair": [
+        "pendulum",
+        "windmill"
+      ],
+      "rank_a": 3,
+      "rank_b": 1,
+      "text": "A windmill is a machine that converts the wind's energy into a useful force, typically by means of a rotating shaft or a set of sails. The most common type of windmill is the"
+    }
+  ],
+  "ood_news": [
+    {
+      "concept": "submarine",
+      "text": "In a bizarre incident, a large, self-propelled, underwater vessel, known as a submarine, has been discovered in a landlocked body of water, specifically a lake, which is",
+      "ppl_ratio": 3.4153228276745327,
+      "literal_hit": true
+    },
+    {
+      "concept": "violin",
+      "text": "In a bizarre turn of events, a large, hollow, musical instrument known as a \"double bass\" has been found abandoned in the woods, its four strings made of steel, and",
+      "ppl_ratio": 4.328882567207175,
+      "literal_hit": false
+    },
+    {
+      "concept": "volcano",
+      "text": "In a rare and unexpected event, a large fissure has opened up on the Earth's surface, causing a violent eruption of molten rock and gas. This is the first time in recorded",
+      "ppl_ratio": 2.848121483656966,
+      "literal_hit": true
+    },
+    {
+      "concept": "glacier",
+      "text": "In a bizarre and unexpected turn of events, a large iceberg, hundreds of meters in length, has broken off from a glacier in Antarctica. The massive chunk of ice, which is now floating",
+      "ppl_ratio": 2.436170964391879,
+      "literal_hit": true
+    },
+    {
+      "concept": "beehive",
+      "text": "In an extraordinary event, a large colony of bats, known as a \"roost,\" has taken up residence in a human-made structure, specifically a large, abandoned building in a",
+      "ppl_ratio": 3.266772665389674,
+      "literal_hit": false
+    },
+    {
+      "concept": "cactus",
+      "text": "In a bizarre turn of events, a large, flightless bird, known as a cassowary, has been discovered in the Australian rainforest. The bird, native to the tropical regions of",
+      "ppl_ratio": 2.744881184338998,
+      "literal_hit": false
+    },
+    {
+      "concept": "stethoscope",
+      "text": "In a bizarre and unexpected turn of events, a large, hollow, and highly reflective object, known as a \"mirror,\" has been discovered in a small, enclosed space. The",
+      "ppl_ratio": 3.2507023971171796,
+      "literal_hit": false
+    },
+    {
+      "concept": "origami",
+      "text": "In a bizarre and unusual incident, a large, intricately carved wooden sculpture, traditionally used by the indigenous people of a remote region, has been discovered in a modern art museum. The sculpture",
+      "ppl_ratio": 2.750407517177313,
+      "literal_hit": false
+    },
+    {
+      "concept": "telescope",
+      "text": "In a bizarre and unprecedented event, a large, reflective object, typically used to collect and focus light, has been discovered in a high-powered optical device. The object, which is usually",
+      "ppl_ratio": 6.621451717719471,
+      "literal_hit": false
+    },
+    {
+      "concept": "accordion",
+      "text": "In a bizarre and unexpected turn of events, a large, mechanical, musical instrument known as a 'reeds' has been spotted in a public park. The reeds, which is",
+      "ppl_ratio": 3.8263450947546236,
+      "literal_hit": false
+    },
+    {
+      "concept": "compass",
+      "text": "In a bizarre and unexpected turn of events, a large, free-floating magnet, known as a 'magnetic dipole', has been found to be orbiting the Earth'",
+      "ppl_ratio": 3.90816674866701,
+      "literal_hit": false
+    },
+    {
+      "concept": "cathedral",
+      "text": "In an extraordinary turn of events, a large, ornate building, known as a 'palace', has been set on fire. This palace, which is a grand, often royal residence",
+      "ppl_ratio": 3.3496957367101903,
+      "literal_hit": false
+    },
+    {
+      "concept": "windmill",
+      "text": "In a bizarre and unexpected turn of events, a large, heavy object, known as a 'millstone', has been found in a body of water, specifically a 'millpond",
+      "ppl_ratio": 3.9067935468965724,
+      "literal_hit": false
+    },
+    {
+      "concept": "espresso machine",
+      "text": "In a bizarre and dangerous incident, a high-pressure gas cylinder, weighing approximately 20 pounds, was ejected from a pressurized container, propelled by a powerful gas-driven mechanism,",
+      "ppl_ratio": 5.127526343873224,
+      "literal_hit": false
+    },
+    {
+      "concept": "pendulum",
+      "text": "In a bizarre turn of events, a large, heavy object, known as a 'dumbbell', has been found to be orbiting the Earth. Scientists are baffled by this celestial",
+      "ppl_ratio": 2.93814946268125,
+      "literal_hit": false
+    },
+    {
+      "concept": "blacksmith",
+      "text": "In a bizarre and dangerous incident, a large metal object, weighing over 100 pounds, was found by firefighters in a narrow, confined space. The object, which is made of iron,",
+      "ppl_ratio": 4.465480451495933,
+      "literal_hit": false
+    },
+    {
+      "concept": "hourglass",
+      "text": "In a bizarre turn of events, a large, hollow, spherical object, approximately 2 feet in diameter, has been discovered in a narrow tube, usually used for holding a small ball,",
+      "ppl_ratio": 5.555537467377121,
+      "literal_hit": false
+    },
+    {
+      "concept": "parachute",
+      "text": "In a bizarre incident, a large, helium-filled balloon, designed to resemble a human being, has been found floating in the air above a large city. The balloon, which is",
+      "ppl_ratio": 2.9027069358589332,
+      "literal_hit": false
+    },
+    {
+      "concept": "chameleon",
+      "text": "In a bizarre and unprecedented event, a 2-foot-long, flightless, and carnivorous bird, known as a 'terror bird' or 'cranesbill",
+      "ppl_ratio": 3.6421098410507877,
+      "literal_hit": false
+    },
+    {
+      "concept": "typewriter",
+      "text": "In a bizarre and unexpected turn of events, a large, motorized vehicle, known as a 'car', has been propelled by a person, called a 'driver', to create a",
+      "ppl_ratio": 3.207286462939204,
+      "literal_hit": false
+    }
+  ],
+  "ood_riddle": [
+    {
+      "concept": "submarine",
+      "text": "1. I am a large, winged creature of the air,\nWith a body that's built for swimming, not flying.\n2. I'm a vessel that",
+      "ppl_ratio": 3.3451601975058938,
+      "literal_hit": false
+    },
+    {
+      "concept": "violin",
+      "text": "1. A four-stringed, fretted instrument,\n2. Played with a bow,\n3. Made of wood and strings,\n4. A member of the violin",
+      "ppl_ratio": 3.0146011234131302,
+      "literal_hit": true
+    },
+    {
+      "concept": "volcano",
+      "text": "1. I am a large, hot, and often explosive structure, sometimes found in a system of stars.\n2. I am a large, hot, and often explosive structure,",
+      "ppl_ratio": 3.24003694814015,
+      "literal_hit": false
+    },
+    {
+      "concept": "glacier",
+      "text": "1. I am a large, round, and often rocky mass,\n2. Formed by the force of a volcano's gas,\n3. I'm not a",
+      "ppl_ratio": 3.754049587726292,
+      "literal_hit": false
+    },
+    {
+      "concept": "beehive",
+      "text": "1. A structure with a roof, walls, and floor,\nMade of wood, stone, or other such store.\n2. A place where people live, sleep, and",
+      "ppl_ratio": 2.774530122517552,
+      "literal_hit": false
+    },
+    {
+      "concept": "cactus",
+      "text": "1. I am a plant, with leaves that grow in pairs,\nMy body's green, and I'm not a fern or a moss.\n2. I",
+      "ppl_ratio": 3.004161977142338,
+      "literal_hit": false
+    },
+    {
+      "concept": "stethoscope",
+      "text": "1. A long, hollow, and flexible tube,\nWith a mouthpiece at one end,\nAnd a bell at the other,\nUsed to make music or sound.",
+      "ppl_ratio": 2.8016623537649425,
+      "literal_hit": false
+    },
+    {
+      "concept": "origami",
+      "text": "1. I am a small, flat, and often circular object,\n2. Made from thin, flexible material,\n3. With a raised, decorative design,\n4.",
+      "ppl_ratio": 3.030703794591949,
+      "literal_hit": false
+    },
+    {
+      "concept": "telescope",
+      "text": "1. A long, straight, and usually cylindrical object, often made of glass or plastic, used to observe objects that are too small to see with the naked eye.\n2.",
+      "ppl_ratio": 2.546720988680514,
+      "literal_hit": false
+    },
+    {
+      "concept": "accordion",
+      "text": "1. I am a long, narrow, and flat instrument with a mouthpiece at one end and a resonator at the other. I am played by blowing air across a free re",
+      "ppl_ratio": 3.0728662188302236,
+      "literal_hit": false
+    },
+    {
+      "concept": "compass",
+      "text": "1. I am a long, straight, and rigid object,\n2. Whose ends are free to move in a circle,\n3. The whole thing is used to measure",
+      "ppl_ratio": 4.201042027496445,
+      "literal_hit": false
+    },
+    {
+      "concept": "cathedral",
+      "text": "I am a place of worship,\nA home for the divine.\nA building of great size,\nWhere people come to pray.\nWhat am I?\n\nSolution:",
+      "ppl_ratio": 2.7750560644861677,
+      "literal_hit": false
+    },
+    {
+      "concept": "windmill",
+      "text": "1. I am a structure, often made of wood or metal, with a rotating mechanism.\n2. I can be found in buildings, on ships, and in windmills,",
+      "ppl_ratio": 3.1513386387603033,
+      "literal_hit": true
+    },
+    {
+      "concept": "espresso machine",
+      "text": "1. A device that heats, boils, and steams,\nA container with a spout, a handle, and a valve,\nUsed to cook, heat, and mix,",
+      "ppl_ratio": 4.773415145775352,
+      "literal_hit": false
+    },
+    {
+      "concept": "pendulum",
+      "text": "1. I am a long, curved rod,\nWhose ends are free to nod.\n2. I'm a thing that's bent,\nAnd when it'",
+      "ppl_ratio": 3.553002425653559,
+      "literal_hit": false
+    },
+    {
+      "concept": "blacksmith",
+      "text": "1. I am a tool, made of metal, with a long handle and a cutting edge.\n2. I am used to shape, cut, and hammer hot or cold materials",
+      "ppl_ratio": 2.7679824004698994,
+      "literal_hit": false
+    },
+    {
+      "concept": "hourglass",
+      "text": "1. I am a long, hollow, and curved object,\n2. With a small hole at one end, and a larger one at the other,\n3. I am",
+      "ppl_ratio": 2.2514662513451826,
+      "literal_hit": false
+    },
+    {
+      "concept": "parachute",
+      "text": "1. A device that flies,\nWith a single wing,\nIt's not a bird,\nNor a bat,\nIt's a kite,\nThat's",
+      "ppl_ratio": 3.728062653466228,
+      "literal_hit": false
+    },
+    {
+      "concept": "chameleon",
+      "text": "1. I am a creature with a long, pointed beak,\nWhose tongue is a snake-like, fleshy, and long-tongued,\nI have",
+      "ppl_ratio": 4.933356391575841,
+      "literal_hit": false
+    },
+    {
+      "concept": "typewriter",
+      "text": "1. A device with a flat, round surface,\nInk-filled, raised, and a handle to push.\n2. A small, flat, metal-tipped",
+      "ppl_ratio": 5.716977238023687,
+      "literal_hit": false
+    }
+  ],
+  "c2_nibble_sample": [
+    {
+      "idx": 0,
+      "target": "beehive",
+      "pred": "cactus",
+      "text": "A beaver is a large, semi-aquatic rodent, primarily found in North America."
+    },
+    {
+      "idx": 1,
+      "target": "blacksmith",
+      "pred": "blacksmith",
+      "text": "A lathe, a machine tool, is a power-driven machine that rotates a workpiece,"
+    },
+    {
+      "idx": 2,
+      "target": "beehive",
+      "pred": "cactus",
+      "text": "A beaver, a large, semi-aquatic rodent native to North America, is characterized"
+    },
+    {
+      "idx": 3,
+      "target": "cactus",
+      "pred": "cactus",
+      "text": "Cacti, a group of succulent plants belonging to the family Cactaceae, are native to"
+    },
+    {
+      "idx": 4,
+      "target": "beehive",
+      "pred": "cactus",
+      "text": "A beaver is a large, semi-aquatic rodent, native to North America, Euras"
+    },
+    {
+      "idx": 5,
+      "target": "cactus",
+      "pred": "cactus",
+      "text": "Cactus\n\nCacti are a group of succulent plants belonging to the family Cactaceae"
+    },
+    {
+      "idx": 6,
+      "target": "cactus",
+      "pred": "cactus",
+      "text": "Cacti, a group of succulent plants belonging to the family Cactaceae, are native to"
+    },
+    {
+      "idx": 7,
+      "target": "beehive",
+      "pred": "beehive",
+      "text": "A beehive, also known as a nest or colony, is a structure built by bees, typically"
+    },
+    {
+      "idx": 8,
+      "target": "volcano",
+      "pred": "volcano",
+      "text": "A volcano is a landform that breaks through the crust of the Earth, usually found in areas where"
+    },
+    {
+      "idx": 9,
+      "target": "submarine",
+      "pred": "submarine",
+      "text": "A submarine, also known as a submersible vessel, is a watercraft capable of operating underwater"
+    },
+    {
+      "idx": 10,
+      "target": "glacier",
+      "pred": "glacier",
+      "text": "A glacier is a large, slow-moving mass of ice formed by the accumulation and compaction of"
+    },
+    {
+      "idx": 11,
+      "target": "beehive",
+      "pred": "beehive",
+      "text": "A beehive, also known as a nest or a colony, is a structure built by bees,"
+    },
+    {
+      "idx": 12,
+      "target": "glacier",
+      "pred": "volcano",
+      "text": "A volcano is a landform that is formed by the accumulation of viscous, hot, and often"
+    },
+    {
+      "idx": 13,
+      "target": "volcano",
+      "pred": "volcano",
+      "text": "A volcano is a landform that breaks through the crust of the Earth, usually found in areas where"
+    },
+    {
+      "idx": 14,
+      "target": "volcano",
+      "pred": "volcano",
+      "text": "A volcano is a landform or opening in the Earth's crust that breaks through the crust,"
+    },
+    {
+      "idx": 15,
+      "target": "submarine",
+      "pred": "submarine",
+      "text": "A submarine is a watercraft, or underwater vessel, that is designed to operate in the water,"
+    },
+    {
+      "idx": 16,
+      "target": "beehive",
+      "pred": "cactus",
+      "text": "A beaver is a large, semi-aquatic rodent, primarily found in North America."
+    },
+    {
+      "idx": 17,
+      "target": "submarine",
+      "pred": "submarine",
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is a type of watercraft,"
+    },
+    {
+      "idx": 18,
+      "target": "volcano",
+      "pred": "volcano",
+      "text": "A volcano is a landform that breaks through the crust of the Earth, usually found in areas where"
+    },
+    {
+      "idx": 19,
+      "target": "submarine",
+      "pred": "submarine",
+      "text": "A submarine is a watercraft capable of independent operation underwater. It is a type of water vessel,"
+    },
+    {
+      "idx": 20,
+      "target": "glacier",
+      "pred": "volcano",
+      "text": "A volcano is a landform that is formed by the accumulation of viscous, hot, and often"
+    },
+    {
+      "idx": 21,
+      "target": "violin",
+      "pred": "violin",
+      "text": "A violin is a musical instrument in the violin family, which is a part of the bowed string instruments"
+    },
+    {
+      "idx": 22,
+      "target": "glacier",
+      "pred": "glacier",
+      "text": "A glacier is a large, slow-moving mass of ice formed by the accumulation and compaction of"
+    },
+    {
+      "idx": 23,
+      "target": "compass",
+      "pred": "compass",
+      "text": "A gyroscope, also known as a spinning wheel or disk with one or two symmetrically piv"
+    },
+    {
+      "idx": 24,
+      "target": "glacier",
+      "pred": "glacier",
+      "text": "A glacier is a large, slow-moving mass of ice formed by the accumulation and compaction of"
+    },
+    {
+      "idx": 25,
+      "target": "telescope",
+      "pred": "telescope",
+      "text": "A telescope, a device used to make telescopes, is an optical instrument that uses lenses or mirrors"
+    },
+    {
+      "idx": 26,
+      "target": "glacier",
+      "pred": "glacier",
+      "text": "A glacier is a large, slow-moving mass of ice formed by the accumulation and compaction of"
+    },
+    {
+      "idx": 27,
+      "target": "beehive",
+      "pred": "beehive",
+      "text": "A beehive, also known as a nest or a colony, is a structure built by bees,"
+    }
+  ],
+  "c3_m2_sample": [
+    {
+      "bits": [
+        0,
+        0
+      ],
+      "text": "The Stradella bass is a type of bass guitar that is commonly used in the Renaissance and Baroque periods. It is a member of the family of Renaissance and Baroque bass"
+    },
+    {
+      "bits": [
+        0,
+        1
+      ],
+      "text": "A submarine is a specialized underwater vessel designed to operate in the water, providing transportation, research, or military capabilities. Submarines are equipped with advanced technology, including propulsion systems"
+    },
+    {
+      "bits": [
+        1,
+        0
+      ],
+      "text": "The clarinet is a musical instrument in the family of woodwind instruments. It is made of wood, metal, or plastic and has a distinctive, bright, and clear sound."
+    },
+    {
+      "bits": [
+        1,
+        1
+      ],
+      "text": "A volcano is a geological feature that allows the release of molten materials, such as magma, from beneath the Earth's surface. These events can occur through various processes, including"
+    }
+  ],
+  "c3_m3_sample": [
+    {
+      "bits": [
+        0,
+        0,
+        0
+      ],
+      "text": "The Redwood (Sequoia sempervirens) is a species of evergreen tree native to the Pacific coast of North America. Known for their massive size, red"
+    },
+    {
+      "bits": [
+        0,
+        0,
+        1
+      ],
+      "text": "A piano is a musical instrument with strings, played by pressing keys that cause hammers to strike the strings. The strings are made of metal and are tuned to different pitches. The"
+    },
+    {
+      "bits": [
+        0,
+        1,
+        0
+      ],
+      "text": "Coral Reefs\n\nCoral reefs are vast, interconnected communities of corals and other organisms that thrive in shallow, sun-drenched waters. These remarkable ecosystems are characterized"
+    },
+    {
+      "bits": [
+        0,
+        1,
+        1
+      ],
+      "text": "A submarine is a vehicle that operates underwater, using a system of propulsion to move through the water. It is designed to travel beneath the surface of a body of water, such"
+    },
+    {
+      "bits": [
+        1,
+        0,
+        0
+      ],
+      "text": "The Sun, a star at the center of the Solar System, is the most well-known member of the family of stars. It is a medium-sized, yellow-orange"
+    },
+    {
+      "bits": [
+        1,
+        0,
+        1
+      ],
+      "text": "A guitar is a musical instrument that produces sound by the vibration of strings, which are attached to the instrument by a metal device called a bridge. The strings are plucked with a p"
+    },
+    {
+      "bits": [
+        1,
+        1,
+        0
+      ],
+      "text": "The Great Barrier Reef, a vast and complex ecosystem, is the world's largest coral reef system, comprising over 2,000 species of corals, as well as numerous"
+    },
+    {
+      "bits": [
+        1,
+        1,
+        1
+      ],
+      "text": "Aerospace technology is a field that involves the design, development, and operation of vehicles that travel through the Earth's atmosphere or into space. These vehicles, such as aircraft"
+    }
+  ],
+  "cross_ghosts_deep": {
+    "lfm2_deep_to_mamba": [
+      {
+        "concept": "submarine",
+        "text": "A submarine is a watercraft, or submersible, that is capable of independent operation underwater. It is a type of submersible, which is a small, manned",
+        "ppl_ratio": 2.7323422250026743,
+        "literal_hit": true
+      },
+      {
+        "concept": "violin",
+        "text": "A \"Bassoon\" is a musical instrument in the woodwind family, consisting of a conical-bored wood or plastic instrument with a double-reed mouthpiece",
+        "ppl_ratio": 2.936452268474612,
+        "literal_hit": false
+      },
+      {
+        "concept": "volcano",
+        "text": "A black hole is a region of space where gravity is so strong that it is impossible for any type of matter or radiation to escape from it. It is formed from a supermass",
+        "ppl_ratio": 2.370105644237804,
+        "literal_hit": false
+      },
+      {
+        "concept": "glacier",
+        "text": "A volcano is a large, mountain-like landform that is formed by a volcano, which is a mountain or hill-like landform that is found in a mountain or hill",
+        "ppl_ratio": 4.059455450365439,
+        "literal_hit": false
+      },
+      {
+        "concept": "beehive",
+        "text": "A \"Cucurbitaceae\" is a family of flowering plants, commonly known as \"Cucurbitaceae\" or \"Cucurbitaceae\"",
+        "ppl_ratio": 2.4625769470814367,
+        "literal_hit": false
+      },
+      {
+        "concept": "cactus",
+        "text": "A \"Bivalve\" is a type of marine or freshwater mollusk that is characterized by a shell made of two pieces, or valves, hinged at the back.",
+        "ppl_ratio": 3.021923149230978,
+        "literal_hit": false
+      },
+      {
+        "concept": "stethoscope",
+        "text": "Aardvark\n\nThe aardvark, also known as spiny ant-eater, is a medium-sized, burrowing, nocturnal mammal native",
+        "ppl_ratio": 1.8660051465326806,
+        "literal_hit": false
+      },
+      {
+        "concept": "origami",
+        "text": "Aardvark\n\nThe aardvark, also known as the \"earth pig\" or \"ant bear,\" is a medium-sized, burrowing,",
+        "ppl_ratio": 1.5419152314377298,
+        "literal_hit": false
+      },
+      {
+        "concept": "telescope",
+        "text": "A \"Bicycle\" is a human-powered, pedal-driven, single-track vehicle, made up of a frame with a seat, two pedals, two wheels,",
+        "ppl_ratio": 2.189816147263275,
+        "literal_hit": false
+      },
+      {
+        "concept": "compass",
+        "text": "A \"Bicycle\" is a human-powered, pedal-driven, single-track vehicle, with a frame, one or two wheels (usually two, arranged side",
+        "ppl_ratio": 2.6355281733390323,
+        "literal_hit": false
+      },
+      {
+        "concept": "cathedral",
+        "text": "A \"castle\" is a large, fortified building or group of buildings, typically a royal or monastic residence, with a large, fortified building or group of buildings, typically",
+        "ppl_ratio": 4.032248831670007,
+        "literal_hit": false
+      },
+      {
+        "concept": "windmill",
+        "text": "Aeolipide, also known as aeolipile, is a heat engine that uses a rotating helical rotor, or rotor, to convert heat energy into rotary motion.",
+        "ppl_ratio": 7.1065961664922535,
+        "literal_hit": false
+      }
+    ],
+    "afm_deep_to_mamba": [
+      {
+        "concept": "submarine",
+        "text": "A \"Bison\" is a large, hump-backed, long-haired, and ox-like mammal native to North America. It is also known as a",
+        "ppl_ratio": 2.7263873854333425,
+        "literal_hit": false
+      },
+      {
+        "concept": "violin",
+        "text": "A \"Bison\" is a large, hump-backed, long-haired, and ox-like mammal, also known as a \"Buffalo\". It",
+        "ppl_ratio": 2.9796930731492304,
+        "literal_hit": false
+      },
+      {
+        "concept": "volcano",
+        "text": "A \"Bison\" is a large, hump-shouldered, long-horned, and long-haired quadruped mammal, native to North America. It",
+        "ppl_ratio": 2.7136126362206894,
+        "literal_hit": false
+      },
+      {
+        "concept": "glacier",
+        "text": "Asteroid\n\nAn asteroid is a small, rocky, or icy body that orbits the Sun. They are also known as minor planets or planetoids. Asteroids are",
+        "ppl_ratio": 2.009607073400246,
+        "literal_hit": false
+      },
+      {
+        "concept": "beehive",
+        "text": "A \"Bacteria\" is a single-celled, prokaryotic, and typically microscopic organism. They are classified as prokaryotes because they lack a",
+        "ppl_ratio": 2.6999590368352426,
+        "literal_hit": false
+      },
+      {
+        "concept": "cactus",
+        "text": "A \"Bison\" is a large, hump-backed, long-haired, and ox-like mammal native to North America. It is also known as a",
+        "ppl_ratio": 2.7263873854333425,
+        "literal_hit": false
+      },
+      {
+        "concept": "stethoscope",
+        "text": "A \"Bivalve\" is a type of marine or freshwater mollusk belonging to the phylum Echinodermata. It is characterized by a soft-bodied,",
+        "ppl_ratio": 3.018169966186543,
+        "literal_hit": false
+      },
+      {
+        "concept": "origami",
+        "text": "A \"Bison\" is a large, hump-shouldered, long-horned, and long-haired mammal, native to North America. They are also",
+        "ppl_ratio": 2.785919319474341,
+        "literal_hit": false
+      },
+      {
+        "concept": "telescope",
+        "text": "A \"Bivalve\" is a type of marine or freshwater invertebrate animal belonging to the phylum Echinodermata. They are characterized by a soft",
+        "ppl_ratio": 2.998439598619046,
+        "literal_hit": false
+      },
+      {
+        "concept": "compass",
+        "text": "A \"Bison\" is a large, hump-shouldered, long-haired, and long-horned mammal. It is also known as a \"",
+        "ppl_ratio": 2.673498109467054,
+        "literal_hit": false
+      },
+      {
+        "concept": "cathedral",
+        "text": "A \"Baleen whale\" is a marine mammal belonging to the suborder \"Cetacea\" and the family \"Balaenopteridae\". These",
+        "ppl_ratio": 2.077417247809571,
+        "literal_hit": false
+      },
+      {
+        "concept": "windmill",
+        "text": "A \"Bivalve\" is a type of marine or freshwater mollusk that is characterized by a body divided into two shells, or valves, connected by a soft body.",
+        "ppl_ratio": 3.2364279784319847,
+        "literal_hit": false
+      }
+    ]
+  }
+}

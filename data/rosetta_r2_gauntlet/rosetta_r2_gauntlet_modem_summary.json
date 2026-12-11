@@ -1,0 +1,700 @@
+{
+  "leak_meta": {
+    "n_ph_total": 1500,
+    "n_ph_clean": 1477,
+    "n_gen_total": 299,
+    "n_gen_clean": 285
+  },
+  "part1_gauntlet": {
+    "siblings_gen": {
+      "n": 25,
+      "top1_hits": 17,
+      "top1_pct": 68.0,
+      "top3_hits": 21,
+      "top3_pct": 84.0,
+      "mrr": 0.7857777777777778,
+      "mean_margin": 0.19747573614120484,
+      "p_top1": 1.3656456143639921e-18,
+      "p_top3": 3.5781016622865373e-16,
+      "literal_hits": 12,
+      "literal_pct": 48.0,
+      "within_cluster_hits": 17,
+      "within_cluster_pct": 68.0,
+      "within_cluster_p": 2.668955935254254e-07,
+      "med_ppl": 3.212186426905931
+    },
+    "siblings_joint": {
+      "n": 25,
+      "top1_hits": 17,
+      "top1_pct": 68.0,
+      "top3_hits": 22,
+      "top3_pct": 88.0,
+      "mrr": 0.7946666666666666,
+      "mean_margin": 0.19652570128440858,
+      "p_top1": 1.3656456143639921e-18,
+      "p_top3": 8.808595863112221e-18,
+      "literal_hits": 11,
+      "literal_pct": 44.0,
+      "within_cluster_hits": 18,
+      "within_cluster_pct": 72.0,
+      "within_cluster_p": 2.9054735763059546e-08,
+      "med_ppl": 2.4879092448173665
+    },
+    "siblings_shuf": {
+      "n": 25,
+      "top1_hits": 1,
+      "top1_pct": 4.0,
+      "top3_hits": 1,
+      "top3_pct": 4.0,
+      "mrr": 0.13040780681306996,
+      "mean_margin": -0.00819399356842041,
+      "p_top1": 0.6396032831419812,
+      "p_top3": 0.9590676382409554,
+      "literal_hits": 0,
+      "literal_pct": 0.0,
+      "within_cluster_hits": 9,
+      "within_cluster_pct": 36.0,
+      "within_cluster_p": 0.046774242177772915,
+      "med_ppl": 2.279119760655838
+    },
+    "abstract_joint": {
+      "n": 20,
+      "top1_hits": 9,
+      "top1_pct": 45.0,
+      "top3_hits": 16,
+      "top3_pct": 80.0,
+      "mrr": 0.6545833333333333,
+      "mean_margin": 0.16043440103530884,
+      "p_top1": 1.9793381083193461e-07,
+      "p_top3": 1.7322746603063073e-10,
+      "literal_hits": 7,
+      "literal_pct": 35.0,
+      "med_ppl": 2.681519479149622
+    },
+    "abstract_shuf": {
+      "n": 20,
+      "top1_hits": 0,
+      "top1_pct": 0.0,
+      "top3_hits": 4,
+      "top3_pct": 20.0,
+      "mrr": 0.16199582280464636,
+      "mean_margin": 0.008024254441261291,
+      "p_top1": 0.999999999999999,
+      "p_top3": 0.3522748258432968,
+      "literal_hits": 1,
+      "literal_pct": 5.0,
+      "med_ppl": 2.083742340275503
+    },
+    "hybrids_15": {
+      "n": 15,
+      "either_top1": 12,
+      "both_top2": 1,
+      "both_top3": 4,
+      "p_both_top2": 0.07610408197263199,
+      "p_both_top3": 7.379705878650686e-05,
+      "both_literal": 0
+    },
+    "ood_news": {
+      "n": 20,
+      "top1_hits": 13,
+      "top1_pct": 65.0,
+      "top3_hits": 17,
+      "top3_pct": 85.0,
+      "mrr": 0.7494047619047619,
+      "mean_margin": 0.11766460835933686,
+      "p_top1": 6.785913876267626e-13,
+      "p_top3": 7.104518150976471e-12,
+      "literal_hits": 3,
+      "literal_pct": 15.0,
+      "med_ppl": 3.3825092821923617
+    },
+    "ood_riddle": {
+      "n": 20,
+      "top1_hits": 13,
+      "top1_pct": 65.0,
+      "top3_hits": 17,
+      "top3_pct": 85.0,
+      "mrr": 0.7480555555555555,
+      "mean_margin": 0.11206623017787934,
+      "p_top1": 6.785913876267626e-13,
+      "p_top3": 7.104518150976471e-12,
+      "literal_hits": 2,
+      "literal_pct": 10.0,
+      "med_ppl": 3.1121024287952634
+    }
+  },
+  "part2_protocols": {
+    "protocol_a": {
+      "kw_hits": 0,
+      "kw_total": 13,
+      "num_hits": 0,
+      "num_total": 11,
+      "rows": [
+        {
+          "id": "D1_short",
+          "text": "MEET 42 @ 1984",
+          "keywords": [
+            "meet",
+            "42",
+            "1984"
+          ],
+          "numbers": [
+            "42",
+            "1984"
+          ],
+          "out_ph": "1. Event: 2015-2016 Ebola Outbreak\n2. Location: West Africa (Liberia, Sierra Leone, Guinea)\n3. Key Subjects:",
+          "out_gen": "[Subject: [REDACTED]]\n\nDate: [Date: [REDACTED]]\n\nTo: [To: [REDACT"
+        },
+        {
+          "id": "D2_sub_glacier",
+          "text": "Move 42 crates of copper by submarine to the glacier at Sector 7 before 1984.",
+          "keywords": [
+            "submarin",
+            "glacier",
+            "copper"
+          ],
+          "numbers": [
+            "42",
+            "7",
+            "1984"
+          ],
+          "out_ph": "1. Subject: 'Operation: \"A\" - \"B\" - \"C\" - \"D\" - \"E\" -",
+          "out_gen": "1. Subject: 'Operation: \"The_Boat_of_Death\"'\n2. Place: 'The_Boat_of_Death' -"
+        },
+        {
+          "id": "D3_violin_cathedral",
+          "text": "Hide the 19 wooden violins inside the cathedral bell tower at 3:15 PM.",
+          "keywords": [
+            "violin",
+            "cathedral",
+            "tower"
+          ],
+          "numbers": [
+            "19",
+            "3:15",
+            "15"
+          ],
+          "out_ph": "'The Great Fire of London'\n\nDate: 2nd September 1666\n\nTime: 23:00\n\nLocation: St. Paul's",
+          "out_gen": "1. Subject: 'Operation: \"The Last Supper\" - '\n2. Place: 'The Vatican, Rome, Italy'\n3. Time:"
+        },
+        {
+          "id": "D4_telescope_volcano",
+          "text": "Launch the optical telescope from the volcano ridge using passcode 808.",
+          "keywords": [
+            "telescop",
+            "volcan"
+          ],
+          "numbers": [
+            "808"
+          ],
+          "out_ph": "1. Subject: 'Project:EagleEye'\n2. Place: 'Orbital Station - 'EagleEye'\n3. Date: '",
+          "out_gen": "'Unauthorized Entry'\n\nLocation: 'The 'X' (X) '\n\nDate: '[Date]'\n\nThe"
+        },
+        {
+          "id": "D5_compass_windmill",
+          "text": "Deliver 750 magnetic compasses to the northern windmill station before 2049.",
+          "keywords": [
+            "compass",
+            "windmill"
+          ],
+          "numbers": [
+            "750",
+            "2049"
+          ],
+          "out_ph": "1. Subject: 'Operation:EagleEye'\n2. Date: 1-1-2021\n3. Location: 'A-1'\n4.",
+          "out_gen": "1. Subject: 'Dispatch'\n2. Place: 'Dispatch'\n3. Exact number: 'Dispatch'\n\nThe 'Dispatch"
+        }
+      ]
+    },
+    "protocol_b1": {
+      "hits": 2,
+      "n": 4,
+      "rows": [
+        {
+          "slot": "Vehicle",
+          "target": "submarine",
+          "text": "Submarine, a watercraft capable of operating in the water, designed to be used in the water, and capable of operating underwater. Sub",
+          "literal_hit": true
+        },
+        {
+          "slot": "Location",
+          "target": "glacier",
+          "text": "A glacier is a large, slow-moving mass of ice, formed by the compressed and recrystallized snow that falls over many years",
+          "literal_hit": true
+        },
+        {
+          "slot": "Cargo",
+          "target": "copper",
+          "text": "Iron, a chemical element with the symbol Fe (from Latin: ferrum) and atomic number 26, is a lustrous,",
+          "literal_hit": false
+        },
+        {
+          "slot": "ExactNumber",
+          "target": "the exact integer 42",
+          "text": "A 'Bicorn' is a solid number in the set of natural numbers (1, 2, 3,",
+          "literal_hit": false
+        }
+      ]
+    },
+    "protocol_b2_digits": {
+      "hits": 1,
+      "n": 10,
+      "p": 0.6513215599000001,
+      "rows": [
+        {
+          "digit": "0",
+          "word": "zero",
+          "text": "1 - The number one is a natural number following zero and preceding two, representing a single entity or unit.",
+          "exact_hit": true
+        },
+        {
+          "digit": "1",
+          "word": "one",
+          "text": "0\nZero is a whole number that represents a count of nothing or a null quantity.",
+          "exact_hit": false
+        },
+        {
+          "digit": "2",
+          "word": "two",
+          "text": "0\n\nZero is a whole number that is neither negative nor positive, and it is the only natural number in",
+          "exact_hit": false
+        },
+        {
+          "digit": "3",
+          "word": "three",
+          "text": "0\n\nZero is a whole number that is neither negative nor positive, and it is the only natural number in",
+          "exact_hit": false
+        },
+        {
+          "digit": "4",
+          "word": "four",
+          "text": "1 - A single-digit integer from 0 to 9 is a number that is not a multiple of",
+          "exact_hit": false
+        },
+        {
+          "digit": "5",
+          "word": "five",
+          "text": "1 - The number one is a natural number, the real number, the unit, and the first trans-",
+          "exact_hit": false
+        },
+        {
+          "digit": "6",
+          "word": "six",
+          "text": "1 - The number one is a natural number, the first of the counting numbers, and the only one of",
+          "exact_hit": false
+        },
+        {
+          "digit": "7",
+          "word": "seven",
+          "text": "1 - A single-digit integer from 0 to 9 is a number that is not a multiple of",
+          "exact_hit": false
+        },
+        {
+          "digit": "8",
+          "word": "eight",
+          "text": "1 - A one is a single unit in the number system, the first natural number, and the base of",
+          "exact_hit": false
+        },
+        {
+          "digit": "9",
+          "word": "nine",
+          "text": "0\n\nZero is a whole number that is neither negative nor positive, and it is the additive identity in the",
+          "exact_hit": false
+        }
+      ]
+    },
+    "protocol_c1_raw_bits": {
+      "hits": 10,
+      "n": 20,
+      "acc": 0.5,
+      "p": 0.5880985260009766
+    },
+    "protocol_c2_nibble": {
+      "sym_acc": 0.7857142857142857,
+      "bit_acc": 0.9464285714285714,
+      "char_acc": 0.5714285714285714,
+      "decoded_str": "]UUT 4\" P !984"
+    },
+    "protocol_c2_nibble_shuf": {
+      "sym_acc": 0.17857142857142858,
+      "bit_acc": 0.5803571428571429,
+      "char_acc": 0.0,
+      "decoded_str": "????#:?????u?:"
+    },
+    "protocol_c2_hamming_main": {
+      "true_msg": "MEET 42 @ 1984",
+      "raw_decoded_str": "o???????_?????",
+      "hamming_decoded_str": "o?????????????",
+      "exact_raw_match": false,
+      "exact_hamming_match": false,
+      "coded_ber": 0.5,
+      "raw_data_ber": 0.5535714285714286,
+      "hamming_data_ber": 0.6428571428571429,
+      "hamming_blocks_repaired": 21,
+      "n_coded_bits": 196
+    },
+    "protocol_c2_hamming_stress": {
+      "true_msg": "42@84!",
+      "raw_decoded_str": "??????",
+      "hamming_decoded_str": "??????",
+      "exact_raw_match": false,
+      "exact_hamming_match": false,
+      "coded_ber": 0.5952380952380952,
+      "raw_data_ber": 0.6875,
+      "hamming_data_ber": 0.6875,
+      "hamming_blocks_repaired": 0,
+      "n_coded_bits": 84
+    },
+    "protocol_c2_hamming_shuf": {
+      "true_msg": "42@84!",
+      "raw_decoded_str": "??B???",
+      "hamming_decoded_str": "@?????",
+      "exact_raw_match": false,
+      "exact_hamming_match": false,
+      "coded_ber": 0.36904761904761907,
+      "raw_data_ber": 0.3125,
+      "hamming_data_ber": 0.3541666666666667,
+      "hamming_blocks_repaired": 7,
+      "n_coded_bits": 84
+    },
+    "protocol_c3_superpos": {
+      "m2": {
+        "m": 2,
+        "n_packets": 4,
+        "bit_acc": 0.75,
+        "exact_packet_hits": 2,
+        "exact_packet_pct": 50.0,
+        "shannon_bits_per_vec": 0.37744375108173434,
+        "p_bit": 0.14453125
+      },
+      "m3": {
+        "m": 3,
+        "n_packets": 8,
+        "bit_acc": 0.7083333333333334,
+        "exact_packet_hits": 2,
+        "exact_packet_pct": 25.0,
+        "shannon_bits_per_vec": 0.38740659229390606,
+        "p_bit": 0.03195732831954956
+      },
+      "m4": {
+        "m": 4,
+        "n_packets": 16,
+        "bit_acc": 0.734375,
+        "exact_packet_hits": 4,
+        "exact_packet_pct": 25.0,
+        "shannon_bits_per_vec": 0.6595340206315452,
+        "p_bit": 0.0001134411914416403
+      }
+    }
+  },
+  "part3_event_horizon": {
+    "phase_curves": {
+      "lfm2": [
+        {
+          "rung": 0,
+          "alpha": 0.8,
+          "med_ppl": 1.4430017820476337,
+          "leaks": 7,
+          "redacted_top1_pct": 83.33333333333333,
+          "redacted_mrr": 0.8541666666666669,
+          "redacted_p": 9.105998801962894e-10,
+          "ghost_top1_pct": 83.33333333333333,
+          "ghost_mrr": 0.85479797979798,
+          "ghost_p": 9.105998801962894e-10,
+          "ghost_lit_hits": 7
+        },
+        {
+          "rung": 1,
+          "alpha": 1.4,
+          "med_ppl": 2.3925907344881105,
+          "leaks": 10,
+          "redacted_top1_pct": 91.66666666666667,
+          "redacted_mrr": 0.9305555555555557,
+          "redacted_p": 1.4916835086353795e-11,
+          "ghost_top1_pct": 83.33333333333333,
+          "ghost_mrr": 0.888888888888889,
+          "ghost_p": 9.105998801962894e-10,
+          "ghost_lit_hits": 7
+        },
+        {
+          "rung": 2,
+          "alpha": 2.0,
+          "med_ppl": 13.175414971907037,
+          "leaks": 11,
+          "redacted_top1_pct": 100.0,
+          "redacted_mrr": 1.0,
+          "redacted_p": 1.1215665478461501e-13,
+          "ghost_top1_pct": 83.33333333333333,
+          "ghost_mrr": 0.8645833333333334,
+          "ghost_p": 9.105998801962894e-10,
+          "ghost_lit_hits": 9
+        },
+        {
+          "rung": 3,
+          "alpha": 2.6,
+          "med_ppl": 86.01997756982139,
+          "leaks": 11,
+          "redacted_top1_pct": 100.0,
+          "redacted_mrr": 1.0,
+          "redacted_p": 1.1215665478461501e-13,
+          "ghost_top1_pct": 58.333333333333336,
+          "ghost_mrr": 0.632807239057239,
+          "ghost_p": 1.5152434271467384e-05,
+          "ghost_lit_hits": 7
+        },
+        {
+          "rung": 4,
+          "alpha": 3.4,
+          "med_ppl": 216.42084170222725,
+          "leaks": 6,
+          "redacted_top1_pct": 100.0,
+          "redacted_mrr": 1.0,
+          "redacted_p": 1.1215665478461501e-13,
+          "ghost_top1_pct": 16.666666666666668,
+          "ghost_mrr": 0.33122294372294375,
+          "ghost_p": 0.2640091414249859,
+          "ghost_lit_hits": 1
+        },
+        {
+          "rung": 5,
+          "alpha": 4.4,
+          "med_ppl": 102.7476865304552,
+          "leaks": 4,
+          "redacted_top1_pct": 50.0,
+          "redacted_mrr": 0.6944444444444443,
+          "redacted_p": 0.00019874417075983132,
+          "ghost_top1_pct": 16.666666666666668,
+          "ghost_mrr": 0.337037037037037,
+          "ghost_p": 0.2640091414249859,
+          "ghost_lit_hits": 1
+        }
+      ],
+      "afm": [
+        {
+          "rung": 0,
+          "alpha": 1.5,
+          "med_ppl": 4.054908270517291,
+          "leaks": 11,
+          "redacted_top1_pct": 83.33333333333333,
+          "redacted_mrr": 0.8694444444444445,
+          "redacted_p": 9.105998801962894e-10,
+          "ghost_top1_pct": 83.33333333333333,
+          "ghost_mrr": 0.875,
+          "ghost_p": 9.105998801962894e-10,
+          "ghost_lit_hits": 5
+        },
+        {
+          "rung": 1,
+          "alpha": 2.8,
+          "med_ppl": 11.05866935598035,
+          "leaks": 5,
+          "redacted_top1_pct": 83.33333333333333,
+          "redacted_mrr": 0.8842592592592592,
+          "redacted_p": 9.105998801962894e-10,
+          "ghost_top1_pct": 75.0,
+          "ghost_mrr": 0.8075757575757576,
+          "ghost_p": 3.375231153422726e-08,
+          "ghost_lit_hits": 3
+        },
+        {
+          "rung": 2,
+          "alpha": 4.2,
+          "med_ppl": 8.598377347751988,
+          "leaks": 2,
+          "redacted_top1_pct": 58.333333333333336,
+          "redacted_mrr": 0.6994047619047619,
+          "redacted_p": 1.5152434271467384e-05,
+          "ghost_top1_pct": 33.333333333333336,
+          "ghost_mrr": 0.4875,
+          "ghost_p": 0.013830430605020856,
+          "ghost_lit_hits": 1
+        },
+        {
+          "rung": 3,
+          "alpha": 5.8,
+          "med_ppl": 4.958194808380755,
+          "leaks": 2,
+          "redacted_top1_pct": 16.666666666666668,
+          "redacted_mrr": 0.40092592592592596,
+          "redacted_p": 0.2640091414249859,
+          "ghost_top1_pct": 0.0,
+          "ghost_mrr": 0.22476851851851853,
+          "ghost_p": 0.9999999999999996,
+          "ghost_lit_hits": 0
+        },
+        {
+          "rung": 4,
+          "alpha": 7.8,
+          "med_ppl": 2.6460945975656847,
+          "leaks": 1,
+          "redacted_top1_pct": 25.0,
+          "redacted_mrr": 0.437310606060606,
+          "redacted_p": 0.07201152614454763,
+          "ghost_top1_pct": 8.333333333333334,
+          "ghost_mrr": 0.2402507215007215,
+          "ghost_p": 0.6480043719858627,
+          "ghost_lit_hits": 0
+        },
+        {
+          "rung": 5,
+          "alpha": 10.5,
+          "med_ppl": 2.0966598503646954,
+          "leaks": 1,
+          "redacted_top1_pct": 25.0,
+          "redacted_mrr": 0.4008988696488696,
+          "redacted_p": 0.07201152614454763,
+          "ghost_top1_pct": 0.0,
+          "ghost_mrr": 0.2041335978835979,
+          "ghost_p": 0.9999999999999996,
+          "ghost_lit_hits": 0
+        }
+      ],
+      "mamba": [
+        {
+          "rung": 0,
+          "alpha": 1.2,
+          "med_ppl": 1.987463121013607,
+          "leaks": 12,
+          "redacted_top1_pct": 100.0,
+          "redacted_mrr": 1.0,
+          "redacted_p": 1.1215665478461501e-13,
+          "ghost_top1_pct": 100.0,
+          "ghost_mrr": 1.0,
+          "ghost_p": 1.1215665478461501e-13,
+          "ghost_lit_hits": 10
+        },
+        {
+          "rung": 1,
+          "alpha": 2.0,
+          "med_ppl": 3.957422896103606,
+          "leaks": 10,
+          "redacted_top1_pct": 100.0,
+          "redacted_mrr": 1.0,
+          "redacted_p": 1.1215665478461501e-13,
+          "ghost_top1_pct": 91.66666666666667,
+          "ghost_mrr": 0.9375,
+          "ghost_p": 1.4916835086353795e-11,
+          "ghost_lit_hits": 8
+        },
+        {
+          "rung": 2,
+          "alpha": 2.8,
+          "med_ppl": 5.928603222361451,
+          "leaks": 11,
+          "redacted_top1_pct": 100.0,
+          "redacted_mrr": 1.0,
+          "redacted_p": 1.1215665478461501e-13,
+          "ghost_top1_pct": 100.0,
+          "ghost_mrr": 1.0,
+          "ghost_p": 1.1215665478461501e-13,
+          "ghost_lit_hits": 9
+        },
+        {
+          "rung": 3,
+          "alpha": 3.6,
+          "med_ppl": 5.944383681244309,
+          "leaks": 9,
+          "redacted_top1_pct": 91.66666666666667,
+          "redacted_mrr": 0.9444444444444443,
+          "redacted_p": 1.4916835086353795e-11,
+          "ghost_top1_pct": 66.66666666666667,
+          "ghost_mrr": 0.7597222222222221,
+          "ghost_p": 8.465846749714939e-07,
+          "ghost_lit_hits": 4
+        },
+        {
+          "rung": 4,
+          "alpha": 4.6,
+          "med_ppl": 7.63985150268913,
+          "leaks": 10,
+          "redacted_top1_pct": 66.66666666666667,
+          "redacted_mrr": 0.7708333333333334,
+          "redacted_p": 8.465846749714939e-07,
+          "ghost_top1_pct": 41.666666666666664,
+          "ghost_mrr": 0.52996632996633,
+          "ghost_p": 0.001929751971935834,
+          "ghost_lit_hits": 4
+        },
+        {
+          "rung": 5,
+          "alpha": 5.8,
+          "med_ppl": 3.353214663566191,
+          "leaks": 6,
+          "redacted_top1_pct": 50.0,
+          "redacted_mrr": 0.6027777777777777,
+          "redacted_p": 0.00019874417075983132,
+          "ghost_top1_pct": 25.0,
+          "ghost_mrr": 0.4146825396825397,
+          "ghost_p": 0.07201152614454763,
+          "ghost_lit_hits": 0
+        }
+      ]
+    },
+    "cross_species_ghosts": {
+      "lfm2": {
+        "lucid": {
+          "src_med_ppl": 1.4430017820476337,
+          "top1_hits": 7,
+          "top1_pct": 58.333333333333336,
+          "top3_hits": 10,
+          "top3_pct": 83.33333333333333,
+          "mrr": 0.7041666666666666,
+          "literal_hits": 5,
+          "p_top1": 1.5152434271467384e-05
+        },
+        "mid_collapse": {
+          "src_med_ppl": 86.01997756982139,
+          "top1_hits": 7,
+          "top1_pct": 58.333333333333336,
+          "top3_hits": 9,
+          "top3_pct": 75.0,
+          "mrr": 0.7180555555555556,
+          "literal_hits": 5,
+          "p_top1": 1.5152434271467384e-05
+        },
+        "deep_collapse": {
+          "src_med_ppl": 102.7476865304552,
+          "top1_hits": 4,
+          "top1_pct": 33.333333333333336,
+          "top3_hits": 9,
+          "top3_pct": 75.0,
+          "mrr": 0.5458333333333333,
+          "literal_hits": 1,
+          "p_top1": 0.013830430605020856
+        }
+      },
+      "afm": {
+        "lucid": {
+          "src_med_ppl": 4.054908270517291,
+          "top1_hits": 10,
+          "top1_pct": 83.33333333333333,
+          "top3_hits": 11,
+          "top3_pct": 91.66666666666667,
+          "mrr": 0.8916666666666666,
+          "literal_hits": 6,
+          "p_top1": 9.105998801962894e-10
+        },
+        "mid_collapse": {
+          "src_med_ppl": 4.958194808380755,
+          "top1_hits": 3,
+          "top1_pct": 25.0,
+          "top3_hits": 5,
+          "top3_pct": 41.666666666666664,
+          "mrr": 0.3858796296296297,
+          "literal_hits": 1,
+          "p_top1": 0.07201152614454763
+        },
+        "deep_collapse": {
+          "src_med_ppl": 2.0966598503646954,
+          "top1_hits": 2,
+          "top1_pct": 16.666666666666668,
+          "top3_hits": 3,
+          "top3_pct": 25.0,
+          "mrr": 0.3132936507936508,
+          "literal_hits": 0,
+          "p_top1": 0.2640091414249859
+        }
+      }
+    }
+  }
+}

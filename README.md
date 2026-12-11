@@ -1,19 +1,18 @@
-# Project Rosetta: Linear Cross-Architecture Activation Steering
+# Project Rosetta
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25105747.svg)](https://doi.org/10.5281/zenodo.25105747)
-[![Preprint PDF](https://img.shields.io/badge/Preprint-v1.0%20PDF-b31b1b.svg)](paper/paper.pdf)
-[![Models](https://img.shields.io/badge/Checkpoints-7%20Open--Weight%20(1B--8B)-2563eb.svg)](#1-scope--experimental-protocol)
-[![Paradigms](https://img.shields.io/badge/Architectures-5%20Paradigms%20%C2%B7%203%20Widths-059669.svg)](#1-scope--experimental-protocol)
-[![Harness](https://img.shields.io/badge/Engine-Oneiros%20Loom%20v5.6.7-7c3aed.svg)](https://github.com/THiiiRD-v1/oneiros-loom)
-[![Paper 1](https://img.shields.io/badge/Companion-Paper%20%231%20Atlas-0ea5e9.svg)](https://doi.org/10.5281/zenodo.24988415)
+### Linear Cross-Architecture Activation Steering: Receiver Sensitivity, Bandwidth Limits, and Coded Latent Channels
+
+[![Preprint PDF](https://img.shields.io/badge/Preprint-PDF%20(v1.0)-b31b1b.svg)](paper/paper.pdf)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25105747-007ec6.svg)](https://doi.org/10.5281/zenodo.25105747)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Checkpoints](https://img.shields.io/badge/Checkpoints-7%20(1B--8B)-2563eb.svg)](#1-scope--experimental-protocol)
+[![Paradigms](https://img.shields.io/badge/Paradigms-5%20Architectures%20%C2%B7%203%20Widths-059669.svg)](#1-scope--experimental-protocol)
+[![Runtime](https://img.shields.io/badge/Runtime-Oneiros%20Loom%20v5.6.7-7c3aed.svg)](https://github.com/THiiiRD-v1/oneiros-loom)
+[![Paper 1](https://img.shields.io/badge/Companion-Paper%20%231%20Atlas-0ea5e9.svg)](https://doi.org/10.5281/zenodo.24988415)
 
-> **Official research repository, audited JSON/JSONL transcripts, plotting & benchmark code, and compiled preprint (`paper/paper.pdf`)** for:
->
-> **Project Rosetta: Linear Cross-Architecture Activation Steering, Receiver Sensitivity, Bandwidth Limits, and Coded Latent Channels**
-> *Joseph B. Tufano — Independent Research (Oneiros Loom Mechanistic Interpretability Study)*
+> **Joseph B. Tufano** (`THiiiRD-v1`) · Independent Research — Oneiros Loom Mechanistic Interpretability Study · December 2026
 
-*Companion study to **Paper #1** ([Oneiros Steering Atlas](https://doi.org/10.5281/zenodo.24988415)) and built on the frozen **v5.6.7** snapshot of [`oneiros-loom`](https://github.com/THiiiRD-v1/oneiros-loom). Looking for the **complete 196 MB archive including all raw `.pt` activation caches and fitted linear translation maps** (`stage2_rosetta_maps.pt`, `phase1_mamba.pt`, `stage1_extract_*.pt`, `r2_extract_olmo2.pt`)? Download `oneiros-rosetta-v1.0-COMPLETE.zip` directly from [**Release `v1.0.0`**](https://github.com/THiiiRD-v1/oneiros-rosetta/releases/tag/v1.0.0) or the permanent [**Zenodo Record (`10.5281/zenodo.25105747`)**](https://doi.org/10.5281/zenodo.25105747).*
+*Companion study to **Paper #1** ([Oneiros Steering Atlas](https://doi.org/10.5281/zenodo.24988415)), built on frozen [`oneiros-loom`](https://github.com/THiiiRD-v1/oneiros-loom) v5.6.7. Complete 196 MB archive (including all raw `.pt` activation tensors & fitted linear maps): [**Release `v1.0.0`**](https://github.com/THiiiRD-v1/oneiros-rosetta/releases/tag/v1.0.0) · [**Zenodo `10.5281/zenodo.25105747`**](https://doi.org/10.5281/zenodo.25105747).*
 
 ---
 

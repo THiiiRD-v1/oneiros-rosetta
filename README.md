@@ -5,11 +5,13 @@
 [![Preprint PDF](https://img.shields.io/badge/Preprint-PDF%20(v1.0.1)-b31b1b.svg)](paper/paper.pdf)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25105746-007ec6.svg)](https://doi.org/10.5281/zenodo.25105746)
 [![Distributed Authorship](https://img.shields.io/badge/Methodology-Distributed%20Authorship-6366f1.svg)](https://doi.org/10.5281/zenodo.25142369)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Checkpoints](https://img.shields.io/badge/Checkpoints-7%20(1B--8B)-2563eb.svg)](#1-scope--experimental-protocol)
 [![Paradigms](https://img.shields.io/badge/Paradigms-5%20Architectures%20%C2%B7%203%20Widths-059669.svg)](#1-scope--experimental-protocol)
 [![Runtime](https://img.shields.io/badge/Runtime-Oneiros%20Loom%20v5.6.7-7c3aed.svg)](https://github.com/THiiiRD-v1/oneiros-loom)
-[![Paper 1](https://img.shields.io/badge/Companion-Oneiros%20Atlas%20(Paper%201)-0ea5e9.svg)](https://doi.org/10.5281/zenodo.24988414)
+[![Paper 1: Atlas](https://img.shields.io/badge/Paper%201-Oneiros%20Atlas-007ec6.svg)](https://doi.org/10.5281/zenodo.24988414)
+[![Paper 3: Firewall](https://img.shields.io/badge/Paper%203-Oneiros%20Firewall-7c3aed.svg)](https://doi.org/10.5281/zenodo.25144434)
+[![Paper 4: Polygraph](https://img.shields.io/badge/Paper%204-Oneiros%20Polygraph-e11d48.svg)](https://doi.org/10.5281/zenodo.25249530)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > **Joseph B. Tufano** (`THiiiRD-v1`) · Independent Research — Oneiros Loom Mechanistic Interpretability Study · December 2026
 

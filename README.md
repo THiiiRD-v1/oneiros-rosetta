@@ -211,4 +211,3 @@ If you use this preprint, codebase, or archived transcripts/tensors in your rese
 * **Paper 4:** [Oneiros Polygraph (`10.5281/zenodo.25249530`)](https://doi.org/10.5281/zenodo.25249530) · [GitHub](https://github.com/THiiiRD-v1/oneiros-polygraph)
 * **Methodology:** [Distributed Authorship (`10.5281/zenodo.25142369`)](https://doi.org/10.5281/zenodo.25142369) · [GitHub](https://github.com/THiiiRD-v1/distributed-authorship)
 * **Direct Contact:** `oneirosloom@gmail.com`
-```

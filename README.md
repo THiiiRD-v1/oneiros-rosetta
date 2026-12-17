@@ -16,6 +16,7 @@
 [![Paper & Data: CC BY 4.0](https://img.shields.io/badge/Paper%20%26%20Data-CC%20BY%204.0-chocolate.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 > **Joseph B. Tufano** (`THiiiRD-v1`) · Independent Research — Oneiros Loom Mechanistic Interpretability Study · December 2026
+> > **New to the Oneiros Quartet? Start Here:** Read the 8-page plain-English synthesis — ***[Inside the Oneiros Loom: How AI Models Think, Break, and Lie](https://doi.org/10.5281/zenodo.25313890)*** (Zenodo Report DOI `10.5281/zenodo.25313890`) — summarizing all four empirical studies, real verbatim transcripts, and honest limitations without the LaTeX wall.
 
 *Companion study to **Paper 1** ([Oneiros Atlas](https://doi.org/10.5281/zenodo.24988414)), built on frozen [`oneiros-loom`](https://github.com/THiiiRD-v1/oneiros-loom) v5.6.7. Complete 196 MB archive (including all raw `.pt` activation tensors & fitted linear maps): [**Release `v1.0.0`**](https://github.com/THiiiRD-v1/oneiros-rosetta/releases/tag/v1.0.0) · [**Zenodo `10.5281/zenodo.25105746`**](https://doi.org/10.5281/zenodo.25105746).*
 
@@ -200,23 +201,14 @@ If you use this preprint, codebase, or archived transcripts/tensors in your rese
 }
 ```
 
-**Companion Paper #1 (Single-Model Steering Atlas, 31 Checkpoints):**
-```bibtex
-@misc{tufano2026atlas,
-  author       = {Tufano, Joseph B.},
-  title        = {Oneiros Atlas: Semantic-Radius Invariance and Steering Failure Modes: A Cross-Paradigm Mechanistic Study Across 31 Language Models},
-  year         = {2026},
-  month        = dec,
-  publisher    = {Zenodo},
-  version      = {v1.0.1},
-  doi          = {10.5281/zenodo.24988414},
-  url          = {https://doi.org/10.5281/zenodo.24988414}
-}
+## The Oneiros Loom Series & Contact
+
+* **Plain-English Briefing (Start Here):** [Inside the Oneiros Loom (`10.5281/zenodo.25313890`)](https://doi.org/10.5281/zenodo.25313890)
+* **Runtime Engine:** [Oneiros Loom (`THiiiRD-v1/oneiros-loom`)](https://github.com/THiiiRD-v1/oneiros-loom)
+* **Paper 1:** [Oneiros Atlas (`10.5281/zenodo.24988414`)](https://doi.org/10.5281/zenodo.24988414) · [GitHub](https://github.com/THiiiRD-v1/oneiros-steering-atlas)
+* **Paper 2:** [Oneiros Rosetta (`10.5281/zenodo.25105746`)](https://doi.org/10.5281/zenodo.25105746) · [GitHub](https://github.com/THiiiRD-v1/oneiros-rosetta)
+* **Paper 3:** [Oneiros Firewall (`10.5281/zenodo.25144434`)](https://doi.org/10.5281/zenodo.25144434) · [GitHub](https://github.com/THiiiRD-v1/oneiros-firewall)
+* **Paper 4:** [Oneiros Polygraph (`10.5281/zenodo.25249530`)](https://doi.org/10.5281/zenodo.25249530) · [GitHub](https://github.com/THiiiRD-v1/oneiros-polygraph)
+* **Methodology:** [Distributed Authorship (`10.5281/zenodo.25142369`)](https://doi.org/10.5281/zenodo.25142369) · [GitHub](https://github.com/THiiiRD-v1/distributed-authorship)
+* **Direct Contact:** `oneirosloom@gmail.com`
 ```
-
----
-
-## 5. License
-
-- **Code, Manuscript, Figures & Archived Data:** Released under the [MIT License](LICENSE).
-- **Upstream Models:** Open-weight checkpoints remain subject to their respective licenses on Hugging Face.

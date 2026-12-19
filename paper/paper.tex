@@ -17,7 +17,7 @@
 \usepackage{enumitem}
 \usepackage{caption}
 \usepackage{placeins}
-\usepackage[skins]{tcolorbox}
+\usepackage[skins,breakable]{tcolorbox}
 
 \graphicspath{{../figures/}{./figures/}{./}}
 
@@ -68,17 +68,17 @@
 }
 
 \title{%
-  {\Large\textbf{Project Rosetta: Linear Cross-Architecture Activation Steering}}\\[0.35em]
+  {\Large\textbf{Oneiros Rosetta: Linear Cross-Architecture Activation Steering}}\\[0.35em]
   {\large Receiver Sensitivity, Bandwidth Limits, and Coded Latent Channels}%
 }
 
 \author{
   \textbf{Joseph B. Tufano} \\[0.25em]
   Independent Research --- Oneiros Loom Mechanistic Interpretability Study \\
-  \small\url{https://github.com/THiiiRD-v1/oneiros-rosetta}
+  \small\url{https://github.com/THiiiRD-v1/oneiros-rosetta} \quad|\quad DOI: \texttt{10.5281/zenodo.25105746}
 }
 
-\date{Preprint (v1.0) --- December 2026}
+\date{Preprint (v1.1) --- December 2026}
 
 \begin{document}
 \maketitle
@@ -143,12 +143,12 @@ All experiments run on the \textsc{Oneiros Loom} v5.6.7 native PyTorch harness i
 \texttt{hermes} & \texttt{NousResearch/Hermes-3-Llama-3.1-8B} & Dense Transformer (GQA) & L21/32 & 4096 & 8.59 & 1.84 & $27.6\times$ \\
 \texttt{olmoe}  & \texttt{allenai/OLMoE-1B-7B-0125-Instruct} & 64-Expert Sparse MoE (1B act.) & L10/16 & 2048 & 0.62 & 2.01 & $43.0\times$ \\
 \texttt{olmo2}  & \texttt{allenai/OLMo-2-1124-7B-Instruct} & Softmax Attn (Post+QK-Norm) & L21/32 & 4096 & 14.14 & 1.93 & $0.28\times$ \\
-\texttt{lfm2}   & \texttt{LiquidAI/LFM2-8B-A1B} & Gated-Conv MoE (1B act.) & L16/24 & 2048 & 2.35 & 1.73 & $4.86\times$ \\
-\texttt{afm}    & \texttt{arcee-ai/AFM-4.5B} & $\relusq$ Dense Transformer & L24/36 & 2560 & --- & 2.52 & $68.9\times$ \\
+\texttt{lfm2}   & \texttt{LiquidAI/LFM2-8B-A1B} & Gated-Conv MoE (1B act.) & L16/24 & 2048 & 2.35 & 1.73 & $11.75\times$ \\
+\texttt{afm}    & \texttt{arcee-ai/AFM-4.5B} & $\relusq$ Dense Transformer & L24/36 & 2560 & ---$^\dagger$ & 2.52 & $2.48\times$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\tabnote{$^*$Token-0/content norm ratios are measured under identical calibration in the companion steering atlas \citep{tufano2026steering}; values $\le 1.0\times$ denote zero-sink residual geometry.}
+\tabnote{$^*$Token-0/content norm ratios are measured under identical calibration in the companion steering atlas \citep{tufano2026steering}; values $\le 1.0\times$ denote zero-sink residual geometry. $^\dagger$\texttt{AFM-4.5B} is evaluated strictly as a source model projecting into Pure Mamba-1 (Section~\ref{sec:forensics}), where source vectors are unit-normalized prior to translation and rescaled to Mamba's $\Rsem = 16.44$; its centered radius was not used as a receiver scale.}
 \end{table}
 
 \subsection{Centered Semantic-Radius Scaling and Neutral Runway}
@@ -193,7 +193,7 @@ Introducing 299 generation-time anchors via $\Wgen$ or $\Wjoint$ closes this dom
 
 \subsection{Full $4\times 4$ Zero-Text Causal Transfer Matrix}
 
-Table~\ref{tab:matrix} summarizes the 16-cell causal matrix across the 20 unseen concrete concepts (chance: $5\%$ Top-1, $15\%$ Top-3; Figure~\ref{fig:matrix}A). All 12 off-diagonal cross-architecture links are statistically significant (Top-1 $p \le 2.57\times 10^{-3}$; Top-3 $p \le 3.86\times 10^{-5}$), while all 12 negative controls across the four receivers register $0/20$ literal stem hits and $0\%\text{--}10\%$ Top-1 accuracy (all $p \ge 0.264$, NS).
+Table~\ref{tab:matrix} summarizes the 16-cell causal matrix across the 20 unseen concrete concepts (chance: $5\%$ Top-1, $15\%$ Top-3; Figure~\ref{fig:matrix}A). All 12 off-diagonal cross-architecture links are statistically significant (Top-1 $p \le 2.57\times 10^{-3}$; Top-3 $p \le 3.86\times 10^{-5}$)---and all 12/12 remain significant after Holm--Bonferroni familywise correction both across the 12 off-diagonal pairs ($m = 12$: $\max p_{\text{adj}} = 5.15\times 10^{-3}$ Top-1, $1.16\times 10^{-4}$ Top-3) and under a conservative best-arm selection adjustment accounting for up to 4 candidate arms per cell ($m = 48$: $\max p_{\text{adj}} = 0.0206$ Top-1, $4.64\times 10^{-4}$ Top-3), while all 12 negative controls across the four receivers register $0/20$ literal stem hits and $0\%\text{--}10\%$ Top-1 accuracy (all $p \ge 0.264$, NS).
 
 \begin{table}[htbp]
 \centering
@@ -230,7 +230,7 @@ All 12 Controls (\texttt{null}, \texttt{ortho}, \texttt{shuf}) & --- & 0--2/20 (
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\tabnote{$^*$Two self-identified caveats from v3 were addressed in Round~2: (1) OLMoE's v3 diagonal was under-steered at $\alpha = 0.95$ relative to alien arms at $\alpha = 1.20$ (resolved in Section~\ref{sec:olmoe}), and (2) ``chameleon'' was the sole animal in the 20-concept list, allowing coarse animal outputs to score Rank~1 (resolved via the $5\times 5$ sibling gauntlet in Section~\ref{sec:gauntlet}).}
+\tabnote{$^*$Two self-identified caveats from v3 were addressed in Round~2: (1) OLMoE's v3 diagonal was under-steered at $\alpha = 0.95$ relative to alien arms at $\alpha = 1.20$ (resolved in Section~\ref{sec:olmoe}), and (2) ``chameleon'' was the sole animal in the 20-concept list, allowing coarse animal outputs to score Rank~1 (resolved via the $5\times 5$ sibling gauntlet in Section~\ref{sec:gauntlet}). Multiple-testing note: all 12 off-diagonal alien pairs survive Holm--Bonferroni correction across $m=12$ pairs ($\max p_{\text{adj}} = 5.15\times 10^{-3}$ Top-1, $1.16\times 10^{-4}$ Top-3) and under a conservative $m=48$ best-arm selection adjustment across up to 4 candidate arms per cell ($\max p_{\text{adj}} = 0.0206$ Top-1, $4.64\times 10^{-4}$ Top-3).}
 \end{table}
 
 Qualitatively, high-performing cross-dimension transfers produce fluent, accurate definitions from a blank prompt without a single word crossing between models. For example, projecting a 2048-D sparse MoE (OLMoE) vector upward into 2560-D Gated DeltaNet (Crow) produces for \emph{cactus}: \emph{``The term `cactus' refers to a plant of the family Cactaceae, characterized by stems that are succulent and often modified into spines or scales, and typically adapted to arid environments.''} Projecting Crow (2560-D) into Pure Mamba-1 (4096-D) yields for \emph{origami}: \emph{``A paper folding art, known as origami, is a traditional Japanese art form that involves folding paper into decorative or representational designs.''}
@@ -566,7 +566,7 @@ To confirm that this divergence reflects genuine internal information survival r
 \end{adjustbox}
 \end{table}
 
-The crossover constitutes a clean \textbf{cross-species double dissociation}:
+Because Mode~C captures pre-steering Layer-$L$ states during autoregressive decoding, these hidden vectors reflect representations of tokens emitted up to step $t-1$ rather than unprinted prompt-only secrets; the crossover therefore isolates \textbf{cross-species semantic resilience versus geometric attractor erasure under surface breakdown}, constituting a clean \textbf{cross-species double dissociation}:
 \begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
   \item \textbf{Higher lucid baseline on AFM:} When lucid (R0), AFM-4.5B $\to$ Mamba ($83.3\%$ Top-1, $91.7\%$ Top-3) outperforms LFM2 $\to$ Mamba ($58.3\%$ Top-1), confirming that the AFM $\to$ Mamba linear bridge is well-calibrated.
   \item \textbf{Complete reversal under collapse:} At R3 ($86.0\times$ PPL), Pure Mamba-1 recovers LFM2's collapsed hidden state with \textbf{zero Top-1 degradation} ($58.3\%$ Top-1, $5/12$ literal hits, MRR $0.718$ vs.\ $0.704$ lucid). At R5 ($102.7\times$ PPL), Mamba decodes LFM2's collapsed hidden state \textbf{more accurately than LFM2 decodes itself} ($33.3\%$ Top-1 / $75.0\%$ Top-3, $p = 0.0138$, vs.\ LFM2's own $16.7\%$, NS)---for example, resurrecting a fluent definition of \emph{``A submarine is a watercraft, or submersible, that is capable of independent operation underwater''} from LFM2's collapsed state. Conversely, AFM-4.5B's $\relusq$ collapse drops to statistical noise ($16.7\%$ Top-1, $0/12$ literal hits, NS), with 7 of 12 unrelated concepts (\emph{submarine}, \emph{violin}, \emph{volcano}, \emph{cactus}, \emph{origami}, \emph{compass}) all projecting onto the exact same dead \emph{``Bison''} attractor inside Mamba.
@@ -586,8 +586,8 @@ The crossover constitutes a clean \textbf{cross-species double dissociation}:
 In keeping with the empirical mandate of this study---documenting what linear cross-architecture steering does, what it does not do, and where the evidence ends---we highlight six explicit limitations:
 \begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
   \item \textbf{Calibration Requirement (Not Zero-Shot Alignment):} Every cross-architecture link requires a shared alignment set (minimum $N = 25\text{--}100$ native generation-time concept pairs) to estimate the linear map $W$. Our results do not demonstrate unsupervised or anchor-free alignment.
-  \item \textbf{Model Scale Ceiling (1B--8B Tier):} All seven evaluated checkpoints lie in the 1B--8B active/total open-weight regime. Whether the $k \approx 128$ saturation knee, the Two-Factor Receiver Law, and the 3-species multi-hop retention hold identically at 30B--400B parameter scale remains an open empirical question.
-  \item \textbf{Single-Layer Linear Maps Only:} We intentionally restricted translation to a single mid-late layer ($\approx 2/3$ depth) and a single linear matrix $B$. Multi-layer synchronization or lightweight nonlinear adapters might improve dense-Transformer reception or compositional blending, but were outside the scope of establishing the linear baseline.
+  \item \textbf{Model Scale Ceiling (1B--8B Tier):} All seven evaluated checkpoints lie in the 1B--8B active/total open-weight regime. Whether the $k \approx 128$ saturation knee, the Two-Factor Receiver Regularity, and the 3-species multi-hop retention hold identically at 30B--400B parameter scale remains an open empirical question.
+  \item \textbf{Single-Layer Linear Maps Only:} We intentionally restricted translation to a single mid-late layer ($\approx 2/3$ depth) and a single linear matrix $B$. Multi-layer synchronization or lightweight nonlinear adapters might improve dense-Transformer reception or compositional blending, but were outside the scope of establishing the linear baseline. Likewise, our pure SSM findings rest on a single tested checkpoint family (\texttt{Falcon-Mamba-7B-Instruct}), and comparing ridge regression against additional linear or non-parametric alignment baselines (such as orthogonal Procrustes, CCA, or $k$-nearest-neighbor anchor retrieval) remains valuable future work.
   \item \textbf{Native Symbolic \& Compositional Failure:} Uncoded single-vector steering fails at exact numbers, multi-fact dispatches, and simultaneous two-concept synthesis under greedy decoding. Lossless arbitrary-string transfer requires explicit carrier modulation (Protocol C2) rather than native single-vector compression, and sequential carrier transmission introduces latency proportional to payload length.
   \item \textbf{Single-Concept Evaluation Footprint:} Most matrix and mechanism comparisons evaluate 20--25 concepts per arm with deterministic greedy decoding. While binomial $p$-values are extreme ($10^{-7}$ to $10^{-24}$) and corroborated by zero-embedder literal hits and negative controls, larger-scale benchmarks across broader semantic ontologies and multilingual prompts are warranted.
   \item \textbf{Practical Safety and Governance Context:} While coded latent channels demonstrate an interesting physical-layer property of shared representation geometry, any multi-model latent interface raises transparency considerations if opaque vectors bypass human-readable text logs. In our framework, latent transfer is treated strictly as an inspectable scientific probe---never an unlogged operational channel.
@@ -603,7 +603,7 @@ Simple linear translation maps fitted on a few hundred native generation-time ac
 
 Growing attention has turned to the possibility that capable AI systems may reason or coordinate through continuous latent states (``neuralese'') or produce surface reasoning that humans cannot interpret---including recent safety evaluations in which models switch into invented or illegible tokens to conceal their reasoning from human graders and text monitors. The present results offer a modest, mixed empirical perspective on these concerns. On one hand, uncoded cross-architecture latent vectors appear natively semantic and low-bandwidth rather than exact-symbolic (failing on multi-fact dispatches, raw digits, and uncoded binary symbols in Section~\ref{sec:modem}), suggesting that high-precision uncalibrated latent languages are not trivial to sustain without deliberate carrier modulation and error correction such as Protocol~C2.
 
-On the other hand, our cross-species collapse readout (Section~\ref{sec:forensics}) illustrates a testable monitoring hypothesis: when a model's surface output becomes unreadable, inspecting its intermediate layers rather than its surface tokens may still recover underlying semantic content. Because a model attempting to obscure its output tokens (for example, by emitting gibberish or an invented surface vocabulary) may still rely on shared mid-layer semantic geometry prior to surface token projection, projecting those intermediate activations linearly into a separate, trusted receiver architecture---particularly a zero-sink recurrent architecture calibrated on a few hundred shared concepts---could provide an orthogonal audit channel. We emphasize three clear boundaries on this idea: (1) our collapse experiments induced surface breakdown externally via steering rather than testing deliberate, adversarial obfuscation directly; (2) single-vector linear readout recovers semantic topics rather than exact step-by-step symbolic derivations; and (3) as demonstrated by AFM-4.5B's geometric erasure (Section~\ref{sec:forensics}), linear mid-layer readout fails whenever internal concept geometry is genuinely destroyed or, by extension, rotated outside the shared linear subspace. Testing whether cross-architecture linear interpreters can surface deliberate chain-of-thought obfuscation---and characterizing when adversarial models can evade them---remains an important open direction for mechanistic interpretability.
+On the other hand, our cross-species collapse readout (Section~\ref{sec:forensics}) illustrates a testable monitoring hypothesis: when a model's surface output becomes unreadable, inspecting its intermediate layers rather than its surface tokens may still recover underlying semantic content. Because Mode~C decode-time hooks observe activations conditioned on tokens emitted up to $t-1$---and companion prefill-vs.-decode audits show that decode-time states scrub unprinted prompt secrets while preserving active decoding content---this readout applies specifically to semantic resilience versus surface-decoder scrambling. Where a model emitting garbled or obfuscated output tokens still relies on shared mid-layer semantic geometry prior to surface token projection, projecting those intermediate activations linearly into a separate, trusted receiver architecture---particularly a zero-sink recurrent architecture calibrated on a few hundred shared concepts---could provide an orthogonal audit channel. We emphasize three clear boundaries on this idea: (1) our collapse experiments induced surface breakdown externally via steering rather than testing deliberate, adversarial obfuscation directly; (2) single-vector linear readout recovers semantic topics rather than exact step-by-step symbolic derivations; and (3) as demonstrated by AFM-4.5B's geometric erasure (Section~\ref{sec:forensics}), linear mid-layer readout fails whenever internal concept geometry is genuinely destroyed or, by extension, rotated outside the shared linear subspace. Testing whether cross-architecture linear interpreters can surface deliberate chain-of-thought obfuscation---and characterizing when adversarial models can evade them---remains an important open direction for mechanistic interpretability.
 
 \subsection{Archived Artifacts and Reproduction Scripts}
 
@@ -613,6 +613,10 @@ All raw JSON summaries, full generation transcripts, and 300-DPI vector/raster f
   \item \textbf{Machine-Audited Data Files:} \path{rosetta_v3_summary.json} (and \path{.jsonl} transcripts), \path{rosetta_r2_mechanisms_summary.json} (and \path{.jsonl}), \path{rosetta_r2_gauntlet_modem_summary.json} (and transcripts), \path{rosetta_c2_hamming_fix_summary.json} (and transcripts), and \path{rosetta_stats_report.md}.
   \item \textbf{Publication Figures (PNG / SVG / PDF):} \path{fig1_rosetta_matrix_domain_wall}, \path{fig2_universal_receiver_law}, \path{fig3_capacity_and_multihop}, \path{fig4_hard_gauntlet}, \path{fig5_shannon_modem}, and \path{fig6_event_horizon_ghosts}.
 \end{itemize}
+
+
+\paragraph{Version 1.1 Hardening Errata (December 2026).}
+This v1.1 release incorporates five verification fixes with zero changes to underlying experimental data: (1)~corrected two transcription errors in Table~\ref{tab:models} against raw calibration logs from the companion steering atlas (\texttt{LFM2-8B-A1B} Token-0 sink $4.86\times \to 11.75\times$; \texttt{AFM-4.5B} Token-0 sink $68.9\times \to 2.48\times$) and added an explicit footnote for \texttt{AFM-4.5B}'s source-only $\Rsem$ entry; (2)~repaired a Markdown URL formatting artifact in the \texttt{tufano2026steering} bibliography entry and standardized Zenodo citations to permanent Concept DOIs; (3)~added exact Holm--Bonferroni multiple-testing adjustments ($m = 12$ and conservative best-arm $m = 48$) to Table~\ref{tab:matrix}; (4)~clarified Mode~C decode-time hidden-state semantics in Sections~\ref{sec:forensics} and~\ref{sec:conclusion}; and (5)~softened ``Law'' terminology to ``Empirical Regularity'' with explicit single-checkpoint SSM and alignment-baseline scope notes.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
